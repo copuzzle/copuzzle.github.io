@@ -4,20 +4,22 @@
 
 站点内容以中文为主，记录企业级应用架构与工程实践、CS / 软件工具、家居 DIY 和生活随笔。
 
-- 站点首页：<https://copuzzle.github.io/>
-- 博客：<https://copuzzle.github.io/blog/>
-- 仓库：<https://github.com/copuzzle/copuzzle.github.io>
+- 站点首页：[https://copuzzle.github.io/](https://copuzzle.github.io/)
+- 博客：[https://copuzzle.github.io/blog/](https://copuzzle.github.io/blog/)
+- 仓库：[https://github.com/copuzzle/copuzzle.github.io](https://github.com/copuzzle/copuzzle.github.io)
 
 ## 技术栈
 
-| 组件 | 用途 |
-| --- | --- |
-| MkDocs | 静态站点生成器（本机验证版本 1.6.1） |
-| Material for MkDocs | 主题、深色模式、代码复制、导航等（本机验证版本 9.5.45） |
-| mkdocs-material `blog` 插件 | 博客列表、分页、归档、分类与标签 |
-| GitHub Actions | 推送 `mkdocs` 分支后自动构建 |
-| GitHub Pages | 托管 `gh-pages` 分支生成的静态站点 |
-| Markdown | 所有文章与页面内容 |
+
+| 组件                        | 用途                              |
+| ------------------------- | ------------------------------- |
+| MkDocs                    | 静态站点生成器（本机验证版本 1.6.1）           |
+| Material for MkDocs       | 主题、深色模式、代码复制、导航等（本机验证版本 9.5.45） |
+| mkdocs-material `blog` 插件 | 博客列表、分页、归档、分类与标签                |
+| GitHub Actions            | 推送 `mkdocs` 分支后自动构建             |
+| GitHub Pages              | 托管 `gh-pages` 分支生成的静态站点         |
+| Markdown                  | 所有文章与页面内容                       |
+
 
 ## 目录结构
 
@@ -47,7 +49,7 @@
 
 ## 内容地图
 
-- **企业级应用的研发实践**：从 [ea-index.md](<enterprise-app/ea-index.md>) 进入，包含数据模型（EAV、大宽表）、数据访问、权限体系等主题。
+- **企业级应用的研发实践**：从 [ea-index.md](enterprise-app/ea-index.md) 进入，包含数据模型（EAV、大宽表）、数据访问、权限体系等主题。
 - **Linux / 软件工具**：`systemd`、`linux-perf`、`tmux` 等使用笔记。
 - **CS 基础**：如 BNF 范式。
 - **家居 DIY**：铝型材、板材的选型与加工经验。
@@ -59,8 +61,8 @@
 
 ```bash
 # 1. 创建并激活虚拟环境
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv ~/.pyvenv
+source ~/.pyvenv/bin/activate
 
 # 2. 安装依赖（blog 插件随主题一起提供）
 pip install mkdocs-material
@@ -72,14 +74,8 @@ export GOOGLE_ANALYTICS_KEY=G-XXXXXXXXXX
 mkdocs serve
 ```
 
-浏览器打开 <http://127.0.0.1:8000>，修改文件后会自动热更新。
+浏览器打开 [http://127.0.0.1:8000](http://127.0.0.1:8000)，修改文件后会自动热更新。  
 
-如果沿用作者本机已有的虚拟环境，可以直接：
-
-```bash
-source ~/.pyvenv/bin/activate
-mkdocs serve
-```
 
 ### 构建
 
@@ -142,7 +138,7 @@ draft: false
 - `categories` / `tags`：用于分类和标签页。
 - `draft: true`：草稿，不会发布。
 - 正文中用 `<!-- more -->` 分隔摘要与全文。当前配置为
-  `post_excerpt: required`，每篇博客都需要这个标记。
+`post_excerpt: required`，每篇博客都需要这个标记。
 - 博客分页为每页 5 篇，由 `mkdocs.yml` 中的 `blog` 插件配置控制。
 
 ## 站点配置说明
@@ -154,7 +150,7 @@ draft: false
 - `nav`：页面导航结构；新增普通页面时要在这里登记。
 - `plugins.blog`：博客分页、日期格式、摘要等。
 - `extra.analytics`：Google Analytics，通过环境变量 `GOOGLE_ANALYTICS_KEY` 注入；
-  未设置时统计 ID 为空，不影响本地构建。
+未设置时统计 ID 为空，不影响本地构建。
 
 ## 常见问题
 
