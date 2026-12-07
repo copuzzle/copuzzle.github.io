@@ -60,18 +60,22 @@ nav:
       - CS & Software/tmux.md
     - CS:
       - CS & Software/bnf.md
-    - 企业应用设计:
-      - CS & Software/ea-index.md
-      - CS & Software/ea-model-design-eav.md
-      # - CS & Software/ea-model-design.md
-      - CS & Software/ea-model-wide-table.md
-  - Other:
-    - 家居:
-      - other/铝型材.md
+  - 企业级应用的研发实践:
+    - enterprise-app/ea-index.md
+    - enterprise-app/ea-model-design-eav.md
+    # - enterprise-app/ea-model-design.md
+    - enterprise-app/ea-model-wide-table.md
+    - enterprise-app/ea-model-relations.md
+    - enterprise-app/ea-permission-abac.md
+    - enterprise-app/ea-data-access.md
+    - enterprise-app/ea-identity.md
+    - enterprise-app/ea-workflow.md
+    - enterprise-app/ea-security-audit.md
+    - enterprise-app/ea-forms-views.md
+    - enterprise-app/ea-i18n-language.md
+    - enterprise-app/ea-i18n-timezone.md
+    - enterprise-app/ea-observability.md
 
-  - Blog:
-    - blog/index.md
-  
   # - Life:
   #   - 一些事:
   #     - Life/typing-practice.md

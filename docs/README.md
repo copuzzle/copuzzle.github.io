@@ -28,7 +28,9 @@
 │   ├── index.md                # 站点首页
 │   ├── README.md               # 本文件：项目开发说明（不参与站点构建）
 │   ├── assets/                 # favicon 等静态资源
-│   ├── CS & Software/          # 技术文章：企业应用、Linux、CS
+│   ├── enterprise-app/         # 企业级应用的研发实践
+│   │   └── media/              # 系列文章配图
+│   ├── CS & Software/          # Linux、CS 与软件工具
 │   │   └── media/              # 技术文章配图
 │   ├── other/                  # 家居等杂项文章
 │   │   └── media/              # 杂项文章配图
@@ -45,7 +47,7 @@
 
 ## 内容地图
 
-- **企业级应用的实践**：从 [ea-index.md](<CS & Software/ea-index.md>) 进入，包含数据模型（EAV、大宽表）、数据访问、权限体系等主题。
+- **企业级应用的研发实践**：从 [ea-index.md](<enterprise-app/ea-index.md>) 进入，包含数据模型（EAV、大宽表）、数据访问、权限体系等主题。
 - **Linux / 软件工具**：`systemd`、`linux-perf`、`tmux` 等使用笔记。
 - **CS 基础**：如 BNF 范式。
 - **家居 DIY**：铝型材、板材的选型与加工经验。

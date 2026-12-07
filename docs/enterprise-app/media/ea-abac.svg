@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+<title id="title">ABAC：同一策略，两种执行路径</title>
+<desc id="desc">策略定义访问语义；单条操作与集合查询必须保持一致。；示例组合：租户与主体有效，存在允许策略，且没有拒绝策略；不是 ABAC 唯一组合方式。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<style>text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}.title{font-size:30px;font-weight:650;fill:#0f172a}.subtitle{font-size:18px;fill:#475569}.heading{font-size:23px;font-weight:600;fill:#0f172a}.body{font-size:18px;fill:#334155}.label{font-size:16px;fill:#475569;paint-order:stroke;stroke:#f8fafc;stroke-width:7px;stroke-linejoin:round}.foot{font-size:18px;fill:#475569}</style>
+<rect width="1200" height="590" rx="18" fill="#f8fafc"/>
+<rect x="48" y="36" width="7" height="36" rx="3" fill="#2563eb"/>
+<text x="72" y="65" class="title">ABAC：同一策略，两种执行路径</text>
+<text x="48" y="105" class="subtitle">策略定义访问语义；单条操作与集合查询必须保持一致。</text>
+<path d="M 358 208 L 437 208" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="397.5" y="194" text-anchor="middle" class="label">属性</text>
+<path d="M 842 208 L 763 208" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="802.5" y="194" text-anchor="middle" class="label">策略</text>
+<path d="M 600 266 L 600 357" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="642" y="311.5" text-anchor="middle" class="label">决策</text>
+<path d="M 445 423 L 366 423" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="405.5" y="409" text-anchor="middle" class="label">单条</text>
+<path d="M 755 423 L 834 423" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="794.5" y="409" text-anchor="middle" class="label">列表</text>
+<rect x="48" y="150" width="310" height="116" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="68" y="185" class="heading">可信属性</text>
+<text x="68" y="218" class="body">成员 / 租户 / 项目 / 状态</text>
+<text x="68" y="245" class="body">来自服务端的权威数据</text>
+<rect x="445" y="150" width="310" height="116" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="465" y="185" class="heading">策略决策</text>
+<text x="465" y="218" class="body">强制边界 + 允许 / 拒绝</text>
+<text x="465" y="245" class="body">明确组合语义与失败行为</text>
+<rect x="842" y="150" width="310" height="116" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="862" y="185" class="heading">策略管理</text>
+<text x="862" y="218" class="body">版本 / 发布 / 模拟 / 解释</text>
+<text x="862" y="245" class="body">控制规则的生命周期</text>
+<rect x="48" y="365" width="310" height="116" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="68" y="400" class="heading">单条操作</text>
+<text x="68" y="433" class="body">授权检查 + 变更字段校验</text>
+<text x="68" y="460" class="body">与写入共享并发保护</text>
+<rect x="445" y="365" width="310" height="116" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="465" y="400" class="heading">执行入口</text>
+<text x="465" y="433" class="body">读取 / 修改 / 导出 / 后台</text>
+<text x="465" y="460" class="body">不允许绕过授权入口</text>
+<rect x="842" y="365" width="310" height="116" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+<text x="862" y="400" class="heading">集合查询</text>
+<text x="862" y="433" class="body">编译授权范围，再分页</text>
+<text x="862" y="460" class="body">计数 / 排序 / 聚合同范围</text>
+<path d="M48 520H1152" stroke="#cbd5e1"/>
+<text x="48" y="554" class="foot">示例组合：租户与主体有效，存在允许策略，且没有拒绝策略；不是 ABAC 唯一组合方式。</text>
+</svg>

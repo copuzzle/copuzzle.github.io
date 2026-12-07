@@ -11,7 +11,7 @@
 
 ## 不定时更新
 
-[企业级应用的实践](<CS & Software/ea-index.md>)
+[企业级应用的研发实践](<enterprise-app/ea-index.md>)
 
 
 
