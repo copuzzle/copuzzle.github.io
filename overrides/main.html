@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% for alt in config.extra.alternate %}
+    <link rel="alternate" hreflang="{{ alt.lang }}" data-site-language="{{ alt.lang }}" href="{{ alt.link | url }}">
+  {% endfor %}
+  <script src="{{ 'assets/javascripts/language.js' | url }}"></script>
+{% endblock %}

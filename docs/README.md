@@ -25,6 +25,8 @@
 
 ```text
 .
+├── requirements.txt           # 固定站点构建依赖
+├── scripts/translate_docs.py   # Markdown 中译英、保护标记与断点缓存
 ├── mkdocs.yml                  # 站点配置：主题、导航、blog 插件、统计
 ├── docs/
 │   ├── index.md                # 站点首页
@@ -61,11 +63,11 @@
 
 ```bash
 # 1. 创建并激活虚拟环境
-python3 -m venv ~/.pyvenv
-source ~/.pyvenv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 
 # 2. 安装依赖（blog 插件随主题一起提供）
-pip install mkdocs-material
+pip install -r requirements.txt
 
 # 3. 可选：配置 Google Analytics
 export GOOGLE_ANALYTICS_KEY=G-XXXXXXXXXX
@@ -97,7 +99,7 @@ mkdocs build --site-dir /tmp/copuzzle-site
 git push origin mkdocs
 ```
 
-`.github/workflows/ci.yml` 会安装 `mkdocs-material`，执行
+`.github/workflows/ci.yml` 会按 `requirements.txt` 安装依赖，执行
 `mkdocs gh-deploy --force`，把构建结果推送到 `gh-pages` 分支。
 **不要手动修改 `gh-pages` 分支**，它由 CI 覆盖生成。
 
@@ -139,7 +141,7 @@ draft: false
 - `draft: true`：草稿，不会发布。
 - 正文中用 `<!-- more -->` 分隔摘要与全文。当前配置为
 `post_excerpt: required`，每篇博客都需要这个标记。
-- 博客分页为每页 5 篇，由 `mkdocs.yml` 中的 `blog` 插件配置控制。
+- 博客分页为每页 5 篇，由 `mkdocs.yml` 中的 `material/blog` 插件配置控制。
 
 ## 站点配置说明
 
@@ -148,7 +150,7 @@ draft: false
 - `site_name`：站点名称「无聊小明」。
 - `theme`：Material 主题，支持亮/暗色切换、代码复制、导航标签页与目录跟随。
 - `nav`：页面导航结构；新增普通页面时要在这里登记。
-- `plugins.blog`：博客分页、日期格式、摘要等。
+- `plugins.material/blog`：博客分页、日期格式、摘要等。
 - `extra.analytics`：Google Analytics，通过环境变量 `GOOGLE_ANALYTICS_KEY` 注入；
 未设置时统计 ID 为空，不影响本地构建。
 
@@ -165,3 +167,46 @@ draft: false
 
 **构建时报 README 冲突警告？**
 属于预期行为，见上文「目录结构」说明，可忽略。
+
+## 多语言与翻译
+
+中文版本使用原有 URL，英文版本使用 `/en/` 前缀。首次访问按浏览器 `navigator.languages` 的优先顺序匹配中英文（包括 en-US、zh-CN 等地区变体），没有匹配项则显示中文。手动选择优先，并通过 localStorage 记住；清除站点存储后恢复按浏览器语言选择。存储不可用时，手动选择通过 `?lang=zh` 或 `?lang=en` 保留在当前链接。跳转保留查询参数与锚点，页面顶部语言菜单可切换到对应文章。使用 [mkdocs-static-i18n](https://ultrabug.github.io/mkdocs-static-i18n/) 的 `suffix` 结构：`ea-identity.md` 是中文源稿，`ea-identity.en.md` 是英文译稿。正文链接仍写 `ea-identity.md`，构建时由插件解析到当前语言；媒体资源共用同目录的 `media/`。
+
+当前翻译范围为 `docs/enterprise-app/` 下全部 15 个 Markdown 文件（包括大纲及未列入导航的草稿）。首页提供英文入口；其他栏目尚未翻译，英文站会回退显示中文。图内文字和代码块保留原样，图片说明会翻译。机器译稿仍需人工复核，尤其是工程术语和技术结论。
+
+### 复用翻译环境
+
+运行环境来自[整理翻译流程与使用文档](codex://threads/01a22f8f-f85b-79e1-ad62-b4ae5e52d573)，本机路径为 `/Users/finn/Documents/ChatGPT/translate`。复用其中的 llama.cpp b12803、HY-MT1.5-1.8B GGUF 和 `scripts/start_model.sh`。原工作台 `booktranslate` 目前仅支持 PDF/EPUB 英译中，本站使用独立的 Markdown 中译英适配脚本，不修改原工作台。
+
+先检查服务；如果没有运行，在独立终端启动：
+
+```bash
+curl -f http://127.0.0.1:18265/health
+/Users/finn/Documents/ChatGPT/translate/scripts/start_model.sh
+```
+
+确认已有服务使用上述 HY-MT 模型再复用，不要关闭其他任务使用的服务。权重与运行时不提交到本站仓库；换机器需按工作台说明安装，并通过 `MODEL_PATH`、`LLAMA_SERVER` 指定实际路径。
+
+在本站仓库根目录执行：
+
+```bash
+python3 scripts/translate_docs.py
+python3 scripts/check_translations.py
+# 可指定服务和并发
+python3 scripts/translate_docs.py --url http://127.0.0.1:18265/completion --workers 4
+.venv/bin/mkdocs build
+python3 scripts/check_site.py
+```
+
+脚本保护 front matter、代码块、行内代码、链接目标及 HTML，按段落翻译。每段源文与目标语言/提示版本组成缓存键，缓存写入 `.translation-cache/`（不提交）；失败会非零退出，重跑复用已完成段落。检测空译文、生成截断、未译中文和保护标记丢失。每篇全部完成后才写入 `.en.md`，重跑会覆盖英文文件，人工修订前请先提交或备份。需要在续跑后保留的修订可写入 `scripts/translation-overrides.json`，以保护标记替换后的完整源段落为键、英文译文为值；该覆盖优先于模型缓存，保护标记仍必须一致。新增或修改中文后运行同一命令，再对照审阅英文差异。
+
+提交前检查：15 个源稿均有英文对应文件；代码及链接目标保持一致；本地构建通过；检查语言切换、导航、图片、表格、页面内锚点。结构检查不能替代语义校对。新增语言时在 `mkdocs.yml` 的 `plugins.i18n.languages` 中登记，并增加对应后缀译稿与该语言的翻译提示及独立缓存键。
+
+
+### 博客兼容处理
+
+`scripts/mkdocs_hooks.py` 将 i18n 的文件选择事件安排在博客虚拟页面生成之前，以兼容当前固定的 Material / i18n 版本。否则博客文章对象会被替换，归档、分类及分页也可能被丢弃。升级依赖时须同时检查中文与英文的博客首页、历史文章、归档和第二页；不要只检查企业应用页面。
+
+浏览器语言选择由 `overrides/main.html` 和 `docs/assets/javascripts/language.js` 实现，使用插件生成的当前页面语言地址，在页面头部执行。未翻译页面由 `fallback_to_default: true` 回退原文；不会跳到系列首页或显示空白。
+
+本地浏览器已验证 en-US、zh-CN 与不支持语言的默认选择、手动选择优先及刷新/跨页保持、未翻译页面正文与原文一致，以及存储禁用时的手动切换。测试隔离了外部字体等网络请求，构建与本地链接检查也已通过。

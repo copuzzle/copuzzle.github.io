@@ -20,5 +20,8 @@ jobs:
           path: .cache
           restore-keys: |
             mkdocs-material-
-      - run: pip install mkdocs-material
+      - run: pip install -r requirements.txt
+      - run: python scripts/check_translations.py
+      - run: mkdocs build
+      - run: python scripts/check_site.py
       - run: mkdocs gh-deploy --force
