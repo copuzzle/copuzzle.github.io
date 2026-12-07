@@ -176,16 +176,16 @@ draft: false
 
 ### 复用翻译环境
 
-运行环境来自[整理翻译流程与使用文档](codex://threads/01a22f8f-f85b-79e1-ad62-b4ae5e52d573)，本机路径为 `/Users/finn/Documents/ChatGPT/translate`。复用其中的 llama.cpp b12803、HY-MT1.5-1.8B GGUF 和 `scripts/start_model.sh`。原工作台 `booktranslate` 目前仅支持 PDF/EPUB 英译中，本站使用独立的 Markdown 中译英适配脚本，不修改原工作台。
+翻译复用[重构后的翻译工作台](codex://threads/01a2500d-e482-7242-913e-a94a5216b3b3)及其 `skills/booktranslate/SKILL.md`。本机路径为 `/Users/finn/Documents/ChatGPT/translate`。书籍 CLI 仅支持 PDF/EPUB 英译中，因此本站保留 Markdown 中译英适配层，直接调用工作台的 `booktranslate.providers.HTTPTranslator`，复用 completion/chat 协议、环境变量凭据和截断检查。
 
-先检查服务；如果没有运行，在独立终端启动：
+当前默认模型为本地 Hy-MT3-7B，使用 llama.cpp b13043 和 chat 接口（`:18266`），4 个并行工作线程。先检查并按需启动服务，不关闭其他任务的服务：
 
 ```bash
-curl -f http://127.0.0.1:18265/health
-/Users/finn/Documents/ChatGPT/translate/scripts/start_model.sh
+/Users/finn/Documents/ChatGPT/translate/scripts/model_ctl.sh status
+/Users/finn/Documents/ChatGPT/translate/scripts/model_ctl.sh start hy-mt3-7b
 ```
 
-确认已有服务使用上述 HY-MT 模型再复用，不要关闭其他任务使用的服务。权重与运行时不提交到本站仓库；换机器需按工作台说明安装，并通过 `MODEL_PATH`、`LLAMA_SERVER` 指定实际路径。
+权重与运行时不提交到本站仓库；迁移环境请按工作台说明配置。
 
 在本站仓库根目录执行：
 
@@ -193,15 +193,19 @@ curl -f http://127.0.0.1:18265/health
 python3 scripts/translate_docs.py
 python3 scripts/check_translations.py
 # 可指定服务和并发
-python3 scripts/translate_docs.py --url http://127.0.0.1:18265/completion --workers 4
+python3 scripts/translate_docs.py --toolkit /Users/finn/Documents/ChatGPT/translate --kind chat --model hy-mt3-7b --url http://127.0.0.1:18266/v1/chat/completions --workers 4
 .venv/bin/mkdocs build
 python3 scripts/check_site.py
 ```
 
-脚本保护 front matter、代码块、行内代码、链接目标及 HTML，按段落翻译。每段源文与目标语言/提示版本组成缓存键，缓存写入 `.translation-cache/`（不提交）；失败会非零退出，重跑复用已完成段落。检测空译文、生成截断、未译中文和保护标记丢失。每篇全部完成后才写入 `.en.md`，重跑会覆盖英文文件，人工修订前请先提交或备份。需要在续跑后保留的修订可写入 `scripts/translation-overrides.json`，以保护标记替换后的完整源段落为键、英文译文为值；该覆盖优先于模型缓存，保护标记仍必须一致。新增或修改中文后运行同一命令，再对照审阅英文差异。
+脚本保护 front matter、代码块、行内代码、链接目标及 HTML，按段落翻译。每段源文与协议、模型名、服务地址及目标语言/提示版本组成缓存键，缓存写入 `.translation-cache/`（不提交）；失败会非零退出，重跑复用已完成段落。检测空译文、生成截断、未译中文和保护标记丢失。每篇全部完成后才写入 `.en.md`，重跑会覆盖英文文件，人工修订前请先提交或备份。需要在续跑后保留的修订可写入 `scripts/translation-overrides.json`，以保护标记替换后的完整源段落为键、英文译文为值；该覆盖优先于模型缓存，保护标记仍必须一致。新增或修改中文后运行同一命令，再对照审阅英文差异。
 
 提交前检查：15 个源稿均有英文对应文件；代码及链接目标保持一致；本地构建通过；检查语言切换、导航、图片、表格、页面内锚点。结构检查不能替代语义校对。新增语言时在 `mkdocs.yml` 的 `plugins.i18n.languages` 中登记，并增加对应后缀译稿与该语言的翻译提示及独立缓存键。
 
+
+### 本轮重译验证（2026-12-07）
+
+使用 Hy-MT3-7B、共享 HTTPTranslator、temperature=0.15、top_p=0.6、max_tokens=4096 和 4 个线程重新生成全部 15 篇英文稿；沿用人工覆盖，并增加占位符失败段落及标题的修订。Markdown 结构检查通过，MkDocs 构建通过，40 个双语文章/博客路由及其本地资源检查通过。仅作语义抽查，未完成逐句人工校对；原文中的疑似笔误和技术观点未作事实修订，图内文字及代码保持原样。
 
 ### 博客兼容处理
 

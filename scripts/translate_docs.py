@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 import tempfile
-import urllib.request
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 TOKEN = re.compile(r'ZXQ\d{4}QXZ')
@@ -27,6 +27,9 @@ def protect(text):
 
 
 def translate_file(path, args):
+    from booktranslate.providers import HTTPTranslator
+    provider = HTTPTranslator(dict(kind=args.kind, url=args.url, name=args.model,
+        max_tokens=4096, temperature=0.15, top_p=0.6, timeout=600))
     source = path.read_text()
     protected, saved = protect(source)
     overrides = json.loads((ROOT / 'scripts/translation-overrides.json').read_text())
@@ -37,7 +40,7 @@ def translate_file(path, args):
             continue
         image = re.fullmatch(r'\[!\[(.*?)\]\((ZXQ\d{4}QXZ)\)\]\((ZXQ\d{4}QXZ)\)', block, re.S)
         input_text = image[1] if image else block
-        version = 'hy-mt-en-image-v2' if image else 'hy-mt-en-v1'
+        version = json.dumps([args.kind, args.model, args.url, 'en-v3', bool(image)], sort_keys=True)
         fingerprint = hashlib.sha256((version + '\0' + block).encode()).hexdigest()
         cache = ROOT / '.translation-cache' / (fingerprint + '.json')
         if block in overrides:
@@ -54,11 +57,7 @@ def translate_file(path, args):
                       '企业级应用=enterprise applications; 大宽表=wide table; 权限=permissions; 租户=tenant; 元数据=metadata.\n\n')
             for attempt in range(3):
                 try:
-                    body = dict(prompt='<｜hy_User｜>' + prompt + input_text + '<｜hy_Assistant｜>',
-                                n_predict=4096, temperature=0.1, top_k=20, top_p=0.75, repeat_penalty=1.05)
-                    request = urllib.request.Request(args.url, json.dumps(body).encode(), {'Content-Type': 'application/json'})
-                    with urllib.request.urlopen(request, timeout=600) as response:
-                        result = json.load(response)
+                    result = provider.complete(prompt.strip(), input_text)
                     translated = result['content'].strip()
                     translated = re.sub(r'ZXQ\s*(\d{1,4})\s*QXZ', lambda m: f'ZXQ{int(m[1]):04d}QXZ', translated, flags=re.I)
                     if image:
@@ -94,9 +93,13 @@ def translate_file(path, args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--url', default='http://127.0.0.1:18265/completion')
+    parser.add_argument('--toolkit', type=Path, default=Path('/Users/finn/Documents/ChatGPT/translate'))
+    parser.add_argument('--kind', choices=['completion', 'chat'], default='chat')
+    parser.add_argument('--model', default='hy-mt3-7b')
+    parser.add_argument('--url', default='http://127.0.0.1:18266/v1/chat/completions')
     parser.add_argument('--workers', type=int, default=4)
     args = parser.parse_args()
+    sys.path.insert(0, str(args.toolkit.resolve()))
     if args.workers < 1:
         parser.error('--workers must be positive')
     files = sorted((ROOT / 'docs/enterprise-app').glob('*.md'))
