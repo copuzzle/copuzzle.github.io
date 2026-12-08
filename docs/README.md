@@ -13,9 +13,11 @@
 
 | 组件                        | 用途                              |
 | ------------------------- | ------------------------------- |
-| MkDocs                    | 静态站点生成器（本机验证版本 1.6.1）           |
-| Material for MkDocs       | 主题、深色模式、代码复制、导航等（本机验证版本 9.5.45） |
+| Python                    | 站点构建与脚本运行环境（本机验证 3.13.3）       |
+| MkDocs                    | 静态站点生成器（固定 1.6.1）              |
+| Material for MkDocs       | 主题、深色模式、代码复制、导航等（固定 9.5.45）     |
 | mkdocs-material `blog` 插件 | 博客列表、分页、归档、分类与标签                |
+| mkdocs-static-i18n        | 中英文双语构建（固定 1.3.1）               |
 | GitHub Actions            | 推送 `mkdocs` 分支后自动构建             |
 | GitHub Pages              | 托管 `gh-pages` 分支生成的静态站点         |
 | Markdown                  | 所有文章与页面内容                       |
@@ -59,35 +61,64 @@
 
 ## 本地开发
 
-要求 Python 3.10+。
+站点构建固定使用 **Python 3.13**（本机验证 3.13.3），Python 依赖由 `requirements.txt` 固定；CI 也使用同一版本。
+
+### 本机已有环境
+
+本机已准备好共享虚拟环境 `~/.pyvenv`（Python 3.13.3），依赖已按 `requirements.txt` 安装并通过 `pip check`。为避免 PATH 指向其他 Python 或虚拟环境，建议直接使用绝对路径：
 
 ```bash
-# 1. 创建并激活虚拟环境
-python3 -m venv .venv
+~/.pyvenv/bin/mkdocs serve
+```
+
+浏览器打开 [http://127.0.0.1:8000](http://127.0.0.1:8000)，修改文件后会自动热更新。构建、检查等命令同理，例如：
+
+```bash
+~/.pyvenv/bin/mkdocs build
+~/.pyvenv/bin/python scripts/check_translations.py
+~/.pyvenv/bin/python scripts/check_site.py
+```
+
+环境自检：
+
+```bash
+~/.pyvenv/bin/python --version    # Python 3.13.3
+~/.pyvenv/bin/pip check           # No broken requirements found.
+~/.pyvenv/bin/mkdocs --version    # mkdocs, version 1.6.1
+```
+
+### 全新环境
+
+> 本机 `python3` 指向 Miniconda 的 Python 3.10，而站点固定使用 3.13。创建环境时必须显式调用 `python3.13`，不要用 `python3`。
+
+```bash
+# 1. 创建并激活虚拟环境（显式使用 3.13）
+python3.13 -m venv .venv
 source .venv/bin/activate
 
-# 2. 安装依赖（blog 插件随主题一起提供）
+# 2. 安装固定版本依赖（blog 插件随主题一起提供）
 pip install -r requirements.txt
 
 # 3. 可选：配置 Google Analytics
+#    未设置时统计 ID 为空，不影响本地构建
 export GOOGLE_ANALYTICS_KEY=G-XXXXXXXXXX
 
 # 4. 启动本地预览
 mkdocs serve
 ```
 
-浏览器打开 [http://127.0.0.1:8000](http://127.0.0.1:8000)，修改文件后会自动热更新。  
+以下命令统一以本机已验证的 `~/.pyvenv` 为例；若使用仓库内 `.venv`，把 `~/.pyvenv/bin/` 换成 `.venv/bin/` 即可。
 
 ### 构建
 
 ```bash
-mkdocs build
+~/.pyvenv/bin/mkdocs build
 ```
 
 产物默认输出到 `site/`（已被 Git 忽略）。也可以输出到临时目录检查：
 
 ```bash
-mkdocs build --site-dir /tmp/copuzzle-site
+~/.pyvenv/bin/mkdocs build --site-dir /tmp/copuzzle-site
 ```
 
 ### 发布
@@ -105,7 +136,7 @@ git push origin mkdocs
 如需在本地手动发布：
 
 ```bash
-mkdocs gh-deploy --force
+~/.pyvenv/bin/mkdocs gh-deploy --force
 ```
 
 ## 写作指南
@@ -146,7 +177,7 @@ draft: false
 
 主要配置集中在 `mkdocs.yml`：
 
-- `site_name`：站点名称「无聊小明」。
+- `site_name`：站点名称「随机求索」。
 - `theme`：Material 主题，支持亮/暗色切换、代码复制、导航标签页与目录跟随。
 - `nav`：页面导航结构；新增普通页面时要在这里登记。
 - `plugins.material/blog`：博客分页、日期格式、摘要等。
@@ -189,12 +220,12 @@ draft: false
 在本站仓库根目录执行：
 
 ```bash
-python3 scripts/translate_docs.py
-python3 scripts/check_translations.py
+~/.pyvenv/bin/python scripts/translate_docs.py
+~/.pyvenv/bin/python scripts/check_translations.py
 # 可指定服务和并发
-python3 scripts/translate_docs.py --toolkit /Users/finn/Documents/ChatGPT/translate --kind chat --model hy-mt3-7b --url http://127.0.0.1:18266/v1/chat/completions --workers 4
-.venv/bin/mkdocs build
-python3 scripts/check_site.py
+~/.pyvenv/bin/python scripts/translate_docs.py --toolkit /Users/finn/Documents/ChatGPT/translate --kind chat --model hy-mt3-7b --url http://127.0.0.1:18266/v1/chat/completions --workers 4
+~/.pyvenv/bin/mkdocs build
+~/.pyvenv/bin/python scripts/check_site.py
 ```
 
 脚本保护 front matter、代码块、行内代码、链接目标及 HTML，按段落翻译。每段源文与协议、模型名、服务地址及目标语言/提示版本组成缓存键，缓存写入 `.translation-cache/`（不提交）；失败会非零退出，重跑复用已完成段落。检测空译文、生成截断、未译中文和保护标记丢失。每篇全部完成后才写入 `.en.md`，重跑会覆盖英文文件，人工修订前请先提交或备份。需要在续跑后保留的修订可写入 `scripts/translation-overrides.json`，以保护标记替换后的完整源段落为键、英文译文为值；该覆盖优先于模型缓存，保护标记仍必须一致。新增或修改中文后运行同一命令，再对照审阅英文差异。
