@@ -1,6 +1,9 @@
 name: ci
 
 on:
+  pull_request:
+    branches:
+      - mkdocs
   push:
     branches:
       - mkdocs
@@ -21,7 +24,6 @@ jobs:
           restore-keys: |
             mkdocs-material-
       - run: pip install -r requirements.txt
-      - run: python scripts/check_translations.py
-      - run: mkdocs build
-      - run: python scripts/check_site.py
-      - run: mkdocs gh-deploy --force
+      - run: python scripts/harness.py check
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/mkdocs'
+        run: mkdocs gh-deploy --force

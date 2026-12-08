@@ -243,3 +243,13 @@ draft: false
 浏览器语言选择由 `overrides/main.html` 和 `docs/assets/javascripts/language.js` 实现，使用插件生成的当前页面语言地址，在页面头部执行。未翻译页面由 `fallback_to_default: true` 回退原文；不会跳到系列首页或显示空白。
 
 本地浏览器已验证 en-US、zh-CN 与不支持语言的默认选择、手动选择优先及刷新/跨页保持、未翻译页面正文与原文一致，以及存储禁用时的手动切换。测试隔离了外部字体等网络请求，构建与本地链接检查也已通过。
+
+## Agent 与 harness
+
+Agent 工作约定见仓库根目录 `AGENTS.md`，执行与故障说明见 [harness 工程入口](../engineering/harness.md)。统一交付前检查：
+
+```bash
+~/.pyvenv/bin/python scripts/harness.py check
+```
+
+该命令与 PR / 推送 CI 共用，使用临时目录执行干净构建，失败即停止；不调用模型或部署。

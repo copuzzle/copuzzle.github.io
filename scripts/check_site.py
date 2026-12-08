@@ -1,4 +1,5 @@
 """Verify bilingual outputs, local resources, and preserved blog routes after build."""
+import argparse
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -21,8 +22,8 @@ class Page(HTMLParser):
                 self.urls.append(attrs[key])
 
 
-def check():
-    site = ROOT / 'site'
+def check(site=None):
+    site = Path(site) if site is not None else ROOT / 'site'
     errors = []
     paths = []
     for source in (ROOT / 'docs/enterprise-app').glob('*.md'):
@@ -53,4 +54,6 @@ def check():
 
 
 if __name__ == '__main__':
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--site-dir', type=Path, default=ROOT / 'site')
+    check(parser.parse_args().site_dir)
