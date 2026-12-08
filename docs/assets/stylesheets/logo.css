@@ -1,0 +1,4 @@
+/* The brand mark is black; invert it on the dark scheme so it stays visible. */
+[data-md-color-scheme="slate"] .md-logo img {
+  filter: invert(1);
+}

@@ -4,10 +4,8 @@ theme:
   name: material
   custom_dir: overrides
   language: zh
+  logo: assets/logo.png
   favicon: assets/favicon.ico
-  icon:
-    logo: material/rocket-outline
-    # logo: material/rocket-launch
 
   features:
     - content.code.copy
@@ -34,6 +32,9 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+
+extra_css:
+  - assets/stylesheets/logo.css
 
 hooks:
   - scripts/mkdocs_hooks.py

@@ -5,5 +5,6 @@
   {% for alt in config.extra.alternate %}
     <link rel="alternate" hreflang="{{ alt.lang }}" data-site-language="{{ alt.lang }}" href="{{ alt.link | url }}">
   {% endfor %}
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
   <script src="{{ 'assets/javascripts/language.js' | url }}"></script>
 {% endblock %}
