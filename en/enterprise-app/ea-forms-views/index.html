@@ -1,0 +1,1083 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://copuzzle.github.io/en/enterprise-app/ea-forms-views/">
+      
+      
+        <link rel="prev" href="../ea-security-audit/">
+      
+      
+        <link rel="next" href="../ea-i18n-language/">
+      
+      
+      <link rel="icon" href="../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.45">
+    
+    
+      
+        <title>Forms and Views | Turning Metadata into Usable Business Interfaces - 随机求索</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/logo.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config",""),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  
+  
+    <link rel="alternate" hreflang="zh" data-site-language="zh" href="../../../enterprise-app/ea-forms-views/">
+  
+    <link rel="alternate" hreflang="en" data-site-language="en" href="./">
+  
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <script src="../../../assets/javascripts/language.js"></script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#forms-and-views-turning-metadata-into-usable-business-interfaces" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="随机求索" class="md-header__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            随机求索
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Forms and Views | Turning Metadata into Usable Business Interfaces
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../enterprise-app/ea-forms-views/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CS%20%26%20Software/systemd/" class="md-tabs__link">
+          
+  
+  CS & Software
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ea-index/" class="md-tabs__link">
+          
+  
+  Enterprise Application Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="随机求索" class="md-nav__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    随机求索
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    
+  
+  
+    <a href="../../CS%20%26%20Software/systemd/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    CS & Software
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Enterprise Application Engineering
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Enterprise Application Engineering
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Enterprise Application Engineering
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-design-eav/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The EAV Data Model | Flexible, Fast Storage for Business Attributes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-wide-table/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Wide Table Data Model | Can Wide Tables Be Flexible and Fast?
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-relations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Business Relationships | Designing Relationships Between Custom Objects
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-permission-abac/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ABAC Permissions | Making Access Decisions Explainable
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-data-access/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Data Access with Sharing Rules | Making Record Sharing Queryable
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-identity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Identity Modeling | Separating Accounts, People, and Organization Memberships
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-workflow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Approvals and Workflows | From Status Fields to Evolvable Business Execution
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-security-audit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Security and Auditing | Preventing Unauthorized Access and Explaining What Happened
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Forms and Views | Turning Metadata into Usable Business Interfaces
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Forms and Views | Turning Metadata into Usable Business Interfaces
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-one-data-model-multiple-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. One Data Model, Multiple Use Cases
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-form-configuration-and-data-constraint-division-of-labor" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Form Configuration and Data Constraint Division of Labor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-views-require-unified-query-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Views require unified query expressions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-shared-views-and-performance-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Shared Views and Performance Budget
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-metadata-also-needs-to-be-published-and-made-compatible" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Metadata also needs to be published and made compatible
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-generic-capabilities-should-allow-business-pages-to-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Generic capabilities should allow business pages to exist
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-language/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Language Localization | System Design Beyond Text Translation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-timezone/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Time Zone Localization | Correct Timestamps Do Not Guarantee Correct Business Logic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-observability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Service Monitoring | From Service Availability to Business Health
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-one-data-model-multiple-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. One Data Model, Multiple Use Cases
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-form-configuration-and-data-constraint-division-of-labor" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Form Configuration and Data Constraint Division of Labor
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-views-require-unified-query-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Views require unified query expressions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-shared-views-and-performance-budget" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Shared Views and Performance Budget
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-metadata-also-needs-to-be-published-and-made-compatible" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Metadata also needs to be published and made compatible
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-generic-capabilities-should-allow-business-pages-to-exist" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Generic capabilities should allow business pages to exist
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="forms-and-views-turning-metadata-into-usable-business-interfaces">Forms and Views | Turning Metadata into Usable Business Interfaces</h1>
+<p>With custom objects, fields, and relationships, the next obvious step is: iterate over the fields and generate input boxes based on their types—doesn't this yield a low-code form?</p>
+<p>The first version can indeed be implemented this way. However, only a few fields are needed when creating a task; delivery personnel need to view execution information, while managers need to see the budget and risks. If all pages are directly mapped to the data structure, the richer the fields, the harder the interface will be to use.</p>
+<p>Therefore, the data model, form layout, and view configuration need to be expressed separately. They share stable field identifiers and each assumes distinct responsibilities. The following still uses project management SaaS as an example; the configuration syntax is a design example.</p>
+<h2 id="1-one-data-model-multiple-use-cases">1. One Data Model, Multiple Use Cases</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Question Answered</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objects &amp; Fields</td>
+<td>What can be stored, what constraints apply to values</td>
+<td>A task contains a title, budget, and deadline</td>
+</tr>
+<tr>
+<td>Forms</td>
+<td>In what scenarios and how are entries made</td>
+<td>Quick creation, full editing, approval supplementation</td>
+</tr>
+<tr>
+<td>Views</td>
+<td>Querying and how to organize a set of records</td>
+<td>List, dashboard, grouping by owner</td>
+</tr>
+<tr>
+<td>Permissions</td>
+<td>What can the current entity read and write</td>
+<td>External members cannot read the budget</td>
+</tr>
+</tbody>
+</table>
+<p>Forms can group, collapse, or hide fields, but they cannot relax data constraints and permissions. Views can share query configurations, but they cannot share the creator's data permissions as well.</p>
+<p><a href="../../../enterprise-app/media/ea-forms.svg"><img alt="Object fields provide metadata for multiple forms and views; the server performs unified validation and combines view conditions with authorization scopes." src="../../../enterprise-app/media/ea-forms.svg" /></a></p>
+<h2 id="2-form-configuration-and-data-constraint-division-of-labor">2. Form Configuration and Data Constraint Division of Labor</h2>
+<p>A simple configuration can be described as follows:</p>
+<pre><code class="language-json">{
+  &quot;form_id&quot;: &quot;task-create&quot;,
+  &quot;version&quot;: 4,
+  &quot;object_id&quot;: &quot;task&quot;,
+  &quot;sections&quot;: [{
+    &quot;title_key&quot;: &quot;task.section.basic&quot;,
+    &quot;fields&quot;: [
+      {&quot;field_id&quot;: &quot;f-title&quot;, &quot;widget&quot;: &quot;text&quot;},
+      {&quot;field_id&quot;: &quot;f-due&quot;, &quot;widget&quot;: &quot;date&quot;},
+      {&quot;field_id&quot;: &quot;f-risk&quot;, &quot;visible_when&quot;: {
+        &quot;op&quot;: &quot;eq&quot;, &quot;field_id&quot;: &quot;f-priority&quot;, &quot;value&quot;: &quot;high&quot;
+      }}
+    ]
+  }]
+}
+</code></pre>
+<p>Fields use stable IDs, and labels are resolved from field metadata or translation resources. Controls may vary, but field semantics must not be altered: a pure date field must not silently introduce an additional time zone simply because a date-time control is selected.</p>
+<p>Default values need to distinguish between UI-suggested values and server-generated values. "The default owner is the current member" can be parsed by the server at submission time; the current member ID passed from the client cannot be trusted. System fields such as auto-numbering should be generated by the server and do not accept override by the caller.</p>
+<p>The order and boundaries of linkage rules must also be clearly defined. If the priority is changed from high to low, the risk description is hidden; should existing content be retained, cleared, or require confirmation? This falls under business semantics. Circular dependencies should be detected during configuration deployment, and expression complexity should be constrained at runtime—execution must not proceed indefinitely due to one linkage triggering another.</p>
+<p>Required fields, type, enum validity, and cross-field constraints are still validated by the server. The frontend is responsible for immediate feedback, and APIs and imports must also undergo the same set of core validations. For fields for which write permissions are not granted, the server should explicitly reject access or handle them according to pre-agreed rules; hidden controls must not be used as a protection mechanism.</p>
+<h2 id="3-views-require-unified-query-expressions">3. Views require unified query expressions</h2>
+<p>Lists, dashboards, and statistical charts all require filtering, and they can share the same condition tree:</p>
+<pre><code class="language-json">{
+  &quot;op&quot;: &quot;and&quot;,
+  &quot;args&quot;: [
+    {&quot;field_id&quot;: &quot;f-status&quot;, &quot;op&quot;: &quot;in&quot;, &quot;value&quot;: [&quot;open&quot;, &quot;doing&quot;]},
+    {&quot;field_id&quot;: &quot;f-owner&quot;, &quot;op&quot;: &quot;eq&quot;, &quot;value&quot;: {&quot;context&quot;: &quot;current_member&quot;}}
+  ]
+}
+</code></pre>
+<p><code>current_member</code> is resolved in the viewer’s context rather than fixed to the identity of the view’s creator. “Today” in date conditions also needs an explicit time zone; see the <a href="../ea-i18n-timezone/">time zone article</a>.</p>
+<p>The server first checks operators and values based on field types, then compiles the condition tree into a query. A whitelist is used for fields and operators, with parameter values bound; text from configuration is not concatenated into SQL. Storage differences between EAV and wide tables should be absorbed by the data access layer; views should not directly reference underlying slots or physical column names.</p>
+<p>The final query scope can be understood as:</p>
+<pre><code class="language-text">租户边界 AND 当前主体授权范围 AND 视图条件 AND 用户临时条件
+</code></pre>
+<p>Sorting, counting, and aggregation are all performed within the scope of authorization. Non-readable fields should not be allowed for filtering, sorting, and grouping by default; otherwise, sensitive information may be inferred from the results even if the field values are not returned. If the product does provide the capability of "filterable but non-displayable" data, it should be defined and evaluated separately.</p>
+<h2 id="4-shared-views-and-performance-budget">4. Shared Views and Performance Budget</h2>
+<p>The personal view allows only the individual to configure it; the shared view enables other members to reuse the configuration; the system view provides a stable entry point. What is shared is the definition, and data viewing remains subject to the current member's permissions. The server must check each execution whether the view reference fields are still usable.</p>
+<p>There must also be cost boundaries for configuration flexibility. Limits can be imposed on association depth, the number of sorting fields, the number of groups, and the number of returned rows; for large-range sorting without indexes and complex formula filtering, asynchronous export or report calculation may be required. No expensive operation should be exposed as an ordinary list button.</p>
+<p>When dragging on a dashboard changes the state, the formal business command should still be invoked; verify state transitions and field permissions. The UI appears as moving a single card, but this does not reduce backend constraints.</p>
+<h2 id="5-metadata-also-needs-to-be-published-and-made-compatible">5. Metadata also needs to be published and made compatible</h2>
+<p>Field renaming typically does not affect stable IDs; field type changes may render filter values, form controls, and process conditions invalid. Before deployment, a dependency index can be created to list affected views, forms, and processes, preventing incompatible modifications or requiring explicit migration.</p>
+<p>When the client submits a form, include the configuration version; the server decides whether compatibility is still maintained. It may accept fields that remain valid in the older version, or it may require a refresh; entry should not be made according to the old layout while interpreting the data using the new meaning.</p>
+<p>Rolling back configurations is not equivalent to rolling back business data. The new values generated after changing a field from an integer to text may not necessarily be recoverable as integers. Therefore, configuration and data migrations need to be evaluated separately. Caching employs versioned keys to prevent different nodes from using different definitions for extended periods after a release.</p>
+<p>Formulas and conditions use restricted expressions; they do not directly execute JavaScript, SQL, or template code provided by the customer. It is necessary to restrict the available functions, computational load, and scope of data access, and the semantics on the server side and client side must also be consistent.</p>
+<h2 id="6-generic-capabilities-should-allow-business-pages-to-exist">6. Generic capabilities should allow business pages to exist</h2>
+<p>The generic renderer is suitable for common entry and listing scenarios, but complex scheduling, resource conflict handling, and cross-object bulk adjustments may be better suited to a dedicated interface. Dedicated pages can reuse field, authorization, and query capabilities, without being forced into a generic layout.</p>
+<p>Input, output, and event interfaces can be defined for extension components, rather than allowing components to bypass the data access layer. Customer customization should also clearly specify whether it is configuration, reusable extensions, or standalone features, avoiding the need to guess what internal details a particular tenant configuration depends on each time an upgrade occurs.</p>
+<p>The value of metadata-driven interfaces lies in enabling appropriate interactions for different scenarios while maintaining unified data semantics and constraints. The ability of fields to render automatically accomplishes only a portion of this.</p>
+<hr />
+<p><a href="../ea-index/">Series Overview</a> · Previous: <a href="../ea-security-audit/">Security and Auditing</a> · Next: <a href="../ea-i18n-language/">Localization - Languages</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["content.code.copy", "navigation.tabs", "navigation.sections", "navigation.tracking", "navigation.path", "navigation.prune", "toc.follow", "navigation.top"], "search": "../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

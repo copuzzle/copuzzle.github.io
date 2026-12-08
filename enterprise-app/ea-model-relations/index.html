@@ -1,0 +1,1114 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://copuzzle.github.io/enterprise-app/ea-model-relations/">
+      
+      
+        <link rel="prev" href="../ea-model-wide-table/">
+      
+      
+        <link rel="next" href="../ea-permission-abac/">
+      
+      
+      <link rel="icon" href="../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.45">
+    
+    
+      
+        <title>业务的关系｜对象可以自定义，关系怎么设计 - 随机求索</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/logo.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config",""),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  
+  
+    <link rel="alternate" hreflang="zh" data-site-language="zh" href="./">
+  
+    <link rel="alternate" hreflang="en" data-site-language="en" href="../../en/enterprise-app/ea-model-relations/">
+  
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <script src="../../assets/javascripts/language.js"></script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="随机求索" class="md-header__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            随机求索
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              业务的关系｜对象可以自定义，关系怎么设计
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../en/enterprise-app/ea-model-relations/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CS%20%26%20Software/systemd/" class="md-tabs__link">
+          
+  
+  CS & Software
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ea-index/" class="md-tabs__link">
+          
+  
+  企业级应用的研发实践
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="随机求索" class="md-nav__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    随机求索
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    
+  
+  
+    <a href="../../CS%20%26%20Software/systemd/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    CS & Software
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    企业级应用的研发实践
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            企业级应用的研发实践
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    企业级应用的研发实践
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-design-eav/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    数据模型之 EAV ｜ 灵活、快速地构建业务的属性存储
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-wide-table/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    数据模型之大宽表 ｜ 宽表就不能有灵活性和性能了吗
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    业务的关系｜对象可以自定义，关系怎么设计
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    业务的关系｜对象可以自定义，关系怎么设计
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 先弄清楚关系表达什么
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 固定字段、中间表还是通用关系表
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 最难维护的是关系的生命周期
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 关系必须能被有效查询
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 汇总字段会引入一致性选择
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-permission-abac/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    权限体系之 ABAC｜把访问判断变成可解释的策略
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-data-access/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    数据访问之 Sharing Rules｜把记录共享转化为可查询的数据
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-identity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    身份的抽象｜账号、人员与组织成员为什么要分开
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-workflow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    审批与流程｜从状态字段到可演进的业务执行
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-security-audit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    安全与审计｜从阻止越权到回答发生了什么
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-forms-views/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    表单与视图｜让元数据变成可用的业务界面
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-language/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    本地化之语言｜翻译文本以外的系统设计
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-timezone/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    本地化之时区｜时间存对了，业务仍然可能算错
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-observability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    服务的监控｜从服务存活到业务是否正常
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 先弄清楚关系表达什么
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 固定字段、中间表还是通用关系表
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 最难维护的是关系的生命周期
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 关系必须能被有效查询
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 汇总字段会引入一致性选择
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="_1">业务的关系｜对象可以自定义，关系怎么设计</h1>
+<p>前面讨论了 <a href="../ea-model-design-eav/">EAV</a> 和<a href="../ea-model-wide-table/">大宽表</a>，解决的是客户可以定义哪些属性、这些属性怎样存储。但只要开始做真正的业务，一个对象就很少独立存在。任务属于项目，项目服务于客户，任务之间还有依赖。</p>
+<p>我们可以把项目 ID 放进任务的一个自定义字段里。问题是，项目删除以后怎么办？这个字段能不能指向另一个租户的项目？同一个任务能不能同时属于两个项目？存储一个引用只是开始，关系还包含约束、生命周期和查询行为。</p>
+<p>以下以可自定义对象的项目管理 SaaS 为例。表结构和配图都是设计示例，不代表某个产品的内部实现。</p>
+<h2 id="1">1. 先弄清楚关系表达什么</h2>
+<p>“任务属于项目”和“任务依赖任务”看起来都是两个 ID 的连接，但前者表达归属，后者表达执行顺序。归属可能影响权限，依赖可能要求无环，两者删除时的行为也不同。</p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>业务含义</th>
+<th>需要明确的规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目—任务</td>
+<td>归属，一对多</td>
+<td>一个任务是否必须属于一个项目</td>
+</tr>
+<tr>
+<td>任务—成员</td>
+<td>指派，多对多</td>
+<td>是否允许多人负责，重复添加如何处理</td>
+</tr>
+<tr>
+<td>任务—任务</td>
+<td>有方向的依赖</td>
+<td>是否允许循环，删除后如何提示</td>
+</tr>
+<tr>
+<td>项目—客户</td>
+<td>业务关联</td>
+<td>客户停用后历史项目是否保留引用</td>
+</tr>
+</tbody>
+</table>
+<p>所以定义关系之前，应先问基数、方向、存在性和删除行为。不能因为底层使用同一张关系表，就把上层行为也做成一样。</p>
+<p><a href="../media/ea-relations.svg"><img alt="关系定义约束关系值，任务通过归属关系连接项目，通过依赖关系连接其他任务" src="../media/ea-relations.svg" /></a></p>
+<h2 id="2">2. 固定字段、中间表还是通用关系表</h2>
+<p>固定的核心归属可以直接存成 <code>task.project_id</code>。如果每次查任务都需要它，把它放在核心表里通常最直接。任务与负责人是多对多，可以使用 <code>task_assignee</code> 中间表。客户自定义的“关联采购单”，则适合交给通用关系结构。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>优点</th>
+<th>代价与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实体上的引用字段</td>
+<td>查询直接，容易设置外键</td>
+<td>新关系可能需要修改结构，不适合任意多对多</td>
+</tr>
+<tr>
+<td>业务专用中间表</td>
+<td>约束清楚，可携带指派时间等属性</td>
+<td>关系种类增加时，需要更多表和访问代码</td>
+</tr>
+<tr>
+<td>通用关系表</td>
+<td>动态增加关系，访问行为可复用</td>
+<td>类型、基数和业务约束需要额外实现</td>
+</tr>
+</tbody>
+</table>
+<p>三种方案可以共存。灵活的基础能力应当允许业务选择合适的结构，而不是要求所有关系都通过通用表。</p>
+<p>对于动态部分，可以先设计以下逻辑结构：</p>
+<pre><code class="language-text">relation_definition(
+  tenant_id, id, source_object_id, target_object_id,
+  cardinality, required, delete_policy, version
+)
+relation_value(
+  tenant_id, relation_id,
+  source_record_id, target_record_id, created_by, created_at
+)
+</code></pre>
+<p><code>relation_id</code> 决定两端允许是什么对象。例如“任务归属项目”的源对象只能是任务，目标对象只能是项目。关系值写入时，两端记录和关系定义必须属于同一租户。不能只检查两个 ID 都存在。</p>
+<p>去重约束可以是 <code>(tenant_id, relation_id, source_record_id, target_record_id)</code>。对于每个源记录最多一个目标的关系，还需要源端唯一性。因为同一通用表可能混有多种基数，这个约束不能不加区分地全表创建，可以按关系类型拆表，或设计额外的单值引用结构。仅靠应用先查后插，不能解决并发重复。</p>
+<p>如果动态记录都有统一目录，可以用带租户的复合外键检查引用存在性；如果记录散落在不同物理表中，就不能让普通外键动态选择目标表。复合外键、唯一性和删除动作的数据库语义可参见 <a href="https://www.postgresql.org/docs/current/ddl-constraints.html">PostgreSQL 约束文档</a>。</p>
+<h2 id="3">3. 最难维护的是关系的生命周期</h2>
+<p>有人正在把任务加入项目，另一个请求同时删除项目。两个请求分别“检查通过”，仍可能产生悬空关系。需要让存在性校验与写入处于一致的事务保护下，例如锁定目标记录，并要求删除路径遵循相同锁协议；能使用外键时，由数据库承担最后一道检查。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>示例选择</th>
+<th>需要补充的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目仍有有效任务</td>
+<td>限制删除</td>
+<td>告知剩余任务，提供迁移入口</td>
+</tr>
+<tr>
+<td>移除可选客户关联</td>
+<td>解除引用</td>
+<td>记录原关联，避免无声丢失历史</td>
+</tr>
+<tr>
+<td>删除完全附属于主记录的数据</td>
+<td>级联处理</td>
+<td>明确范围，避免扩散到独立对象</td>
+</tr>
+<tr>
+<td>归档项目</td>
+<td>保留关系</td>
+<td>普通查询隐藏与历史查询保留分别处理</td>
+</tr>
+</tbody>
+</table>
+<p>软删除也需要这些规则。恢复任务时，原项目可能已经永久删除；恢复关联前仍需重新检查。批量导入必须走同一套约束，不能因为是后台操作就绕过校验。</p>
+<p>依赖关系还有额外问题：添加 A→B 时，如果 B 已经可以到达 A，就会形成环。小图可以在写入时做可达性检查。但两个并发请求分别添加 A→B 和 B→A，单独检查都可能通过。因此，需要为同一依赖图建立串行化的修改边界，例如项目级锁，或能检测冲突并重试的事务方案。</p>
+<h2 id="4">4. 关系必须能被有效查询</h2>
+<p>常见需求是“查询客户甲名下所有项目中的未完成任务”。实现上需要把条件解释为对象和关系，再生成查询，而不是把所有关系加载到内存遍历。</p>
+<p>下面是固定业务表上的示意查询，参数应由服务端验证并绑定：</p>
+<pre><code class="language-sql">SELECT t.id, t.title
+FROM task t
+WHERE t.tenant_id = :tenant_id
+  AND t.status = 'open'
+  AND EXISTS (
+    SELECT 1 FROM project p
+    WHERE p.tenant_id = t.tenant_id
+      AND p.id = t.project_id
+      AND p.customer_id = :customer_id
+  );
+</code></pre>
+<p>实际查询还要注入记录权限条件。这里只展示关联方式，不能直接当成完整的数据访问接口。</p>
+<p>通用关系表至少要考虑正向和反向访问，例如以 <code>(tenant_id, relation_id, source_record_id)</code> 和 <code>(tenant_id, relation_id, target_record_id)</code> 开头的索引。列表显示关联名称时，可以按对象类型批量加载目标，避免一百条任务产生一百次查询。对无权查看的关联目标，应按授权结果隐藏或脱敏，不能借关联名称泄露数据。</p>
+<p>关联深度也需要限制。允许用户任意嵌套“关联对象的关联对象”，会让查询成本难以估计。第一版可以只支持有限深度，复杂分析通过专门的报表模型完成。</p>
+<h2 id="5">5. 汇总字段会引入一致性选择</h2>
+<p>项目上的“未完成任务数”是关系派生值。实时聚合容易解释，但大列表可能很贵；异步维护读取快，却存在延迟。展示计数可以接受短暂延迟，决定是否允许删除项目则应读取权威数据，或在受保护的事务内校验。</p>
+<p>异步维护要处理重复、乱序，并保留重建能力。只在收到新增事件时加一、删除事件时减一，遇到重试就容易算错。可以使用事件去重与版本检查，并定期对照权威记录校正。</p>
+<p>如果某种关系逐渐成为核心路径，可以迁移到专用结构：先明确唯一写入源，再回填、追赶增量、比对结果和切换读取。不要长期让两套结构都能独立写入。</p>
+<p>关系层承接属性存储，也为后面的<a href="../ea-permission-abac/">权限策略</a>、<a href="../ea-identity/">身份</a>和<a href="../ea-forms-views/">表单视图</a>提供基础。它的价值在于让同一种业务关系，无论通过页面、接口还是导入建立，都遵守相同的约束。</p>
+<hr />
+<p><a href="../ea-index/">系列总纲</a> · 上一篇：<a href="../ea-model-wide-table/">数据模型之大宽表</a> · 下一篇：<a href="../ea-permission-abac/">权限体系之 ABAC</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy", "navigation.tabs", "navigation.sections", "navigation.tracking", "navigation.path", "navigation.prune", "toc.follow", "navigation.top"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

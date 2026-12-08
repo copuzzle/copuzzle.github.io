@@ -1,0 +1,1532 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://copuzzle.github.io/enterprise-app/ea-outlines/">
+      
+      
+      
+      
+      <link rel="icon" href="../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.45">
+    
+    
+      
+        <title>企业级应用的研发实践｜后续文章大纲（已审核） - 随机求索</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/logo.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config",""),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  
+  
+    <link rel="alternate" hreflang="zh" data-site-language="zh" href="./">
+  
+    <link rel="alternate" hreflang="en" data-site-language="en" href="../../en/enterprise-app/ea-outlines/">
+  
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <script src="../../assets/javascripts/language.js"></script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="随机求索" class="md-header__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            随机求索
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              企业级应用的研发实践｜后续文章大纲（已审核）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../en/enterprise-app/ea-outlines/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CS%20%26%20Software/systemd/" class="md-tabs__link">
+          
+  
+  CS & Software
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../ea-index/" class="md-tabs__link">
+          
+  
+  企业级应用的研发实践
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="随机求索" class="md-nav__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    随机求索
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    
+  
+  
+    <a href="../../CS%20%26%20Software/systemd/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    CS & Software
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../ea-index/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    企业级应用的研发实践
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      写作范围与衔接
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 业务的关系｜对象可以自定义，关系怎么设计
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 业务的关系｜对象可以自定义，关系怎么设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 从属性存储走向关系建模
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 关系的元数据与数据结构
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 关系完整性与生命周期
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 关系查询与派生计算
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 从通用关系到专用业务结构
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-abac" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 权限体系之 ABAC｜把访问判断变成可解释的策略
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 权限体系之 ABAC｜把访问判断变成可解释的策略">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 先区分几种访问问题
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-rbac" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 从 RBAC 演进到属性策略
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 策略执行的边界
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 从规则判断到数据库查询
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 策略如何被维护和解释
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sharing-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 数据访问之 Sharing Rules｜把记录共享转化为可查询的数据
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 数据访问之 Sharing Rules｜把记录共享转化为可查询的数据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 从即时判断到共享数据
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-salesforce" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 Salesforce 记录访问的设计思路
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 设计自己的共享数据模型
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 共享数据如何参与查询
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.5 变化与重算才是难点
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.6 何时采用共享表
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 身份的抽象｜账号、人员与组织成员为什么要分开
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 身份的抽象｜账号、人员与组织成员为什么要分开">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-user" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 一个 user 表为什么逐渐不够用
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 身份模型与稳定标识
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 认证结果如何进入租户上下文
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 成员生命周期
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 为权限和流程提供稳定输入
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 审批与流程｜从状态字段到可演进的业务执行
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 审批与流程｜从状态字段到可演进的业务执行">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 什么情况下需要流程能力
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 定义与实例分离
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 审批语义与人员解析
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.4 并发与可靠执行
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.5 可运维的流程系统
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 安全与审计｜从阻止越权到回答发生了什么
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. 安全与审计｜从阻止越权到回答发生了什么">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 从业务资产和入口确定边界
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 把隔离落实到每条数据通路
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.3 审计记录该包含什么
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.4 审计记录的可靠性
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.5 从审计记录到实际排查
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. 表单与视图｜让元数据变成可用的业务界面
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. 表单与视图｜让元数据变成可用的业务界面">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 数据模型不能直接等同界面
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 表单配置模型
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 视图与统一查询表达
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 元数据变化后的兼容
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 从通用界面到业务专用界面
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. 本地化之语言｜翻译文本以外的系统设计
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. 本地化之语言｜翻译文本以外的系统设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 先确定哪些内容需要本地化
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 稳定标识与翻译资源
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.3 句子与格式的本地化
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.4 语言上下文如何跨服务传递
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.5 翻译交付与质量保障
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. 本地化之时区｜时间存对了，业务仍然可能算错
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. 本地化之时区｜时间存对了，业务仍然可能算错">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.1 先定义时间的业务含义
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.2 存储约定与时区信息
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.3 夏令时与重复日程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.4 查询和统计中的业务时区
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95" class="md-nav__link">
+    <span class="md-ellipsis">
+      9.5 后台任务与测试边界
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. 服务的监控｜从服务存活到业务是否正常
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. 服务的监控｜从服务存活到业务是否正常">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.1 从业务路径定义观测目标
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.2 指标、日志与调用链如何配合
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.3 多租户系统的特殊观测需求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.4 观测异步链路和派生数据
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#105" class="md-nav__link">
+    <span class="md-ellipsis">
+      10.5 告警与处置闭环
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      已确认的写作范围与顺序
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="_1">企业级应用的研发实践｜后续文章大纲（已审核）</h1>
+<p>本大纲已审核通过，2026 年 12 月 7 日按此完成首版正文。各篇可从<a href="../ea-index/">系列总纲</a>进入；下文保留本轮写作的篇目、讨论边界和章节安排。</p>
+<h2 id="_2">写作范围与衔接</h2>
+<ul>
+<li>已有正文：《数据模型之 EAV》《数据模型之大宽表》。后续沿用“业务问题 → 抽象与数据结构 → 实现与取舍 → 演进”的写法，不重复介绍两种属性存储方式。</li>
+<li>已有草稿：《数据访问之 Sharing Rules》。保留 <code>ea-data-access.md</code> 中的资料，按下面的大纲续写；原有链接、产品限制和实现描述在写正文时逐项核验。</li>
+<li>《模型设计》<code>ea-model-design.md</code> 目前只有术语和参考链接，作为已有模型文章的素材，不另扩为一篇重复文章。</li>
+<li>贯穿案例：一个支持多租户、可自定义对象和字段的项目管理 SaaS。以项目、任务、成员、客户及审批单串联各篇；示例结构用于解释设计，不表示某个现成产品的内部实现。</li>
+<li>每篇回答一个主要问题，同时交代适用条件、代价及失效场景。租户边界贯穿各篇，权限篇负责解释授权，安全篇负责解释防护与追溯。</li>
+<li>不新增总纲之外的独立主题。元数据版本、缓存、异步任务和部署差异放入相关章节讨论。</li>
+</ul>
+<h2 id="1">1. 业务的关系｜对象可以自定义，关系怎么设计</h2>
+<p>拟定文件：<code>ea-model-relations.md</code></p>
+<p><strong>核心问题</strong>：当对象和字段都由客户定义时，如何让对象间的引用、约束与查询仍然可靠？</p>
+<h3 id="11">1.1 从属性存储走向关系建模</h3>
+<ul>
+<li>接续 EAV 与大宽表：存得下一个 ID，并不等于表达清楚业务关系。</li>
+<li>区分关联、包含、依赖与成员关系；任务归属项目和任务之间的依赖有什么不同。</li>
+</ul>
+<h3 id="12">1.2 关系的元数据与数据结构</h3>
+<ul>
+<li>一对多、多对多、自关联；关系方向、基数、必填与唯一约束。</li>
+<li>引用字段、中间表、通用关系表的适用条件与取舍。</li>
+<li>示例：<code>relation_definition</code>、<code>relation_value</code> 与固定业务关联表；租户和对象类型如何进入约束。</li>
+</ul>
+<h3 id="13">1.3 关系完整性与生命周期</h3>
+<ul>
+<li>外键能保障什么，动态对象中哪些约束需要应用层执行。</li>
+<li>删除时的限制、解除关联与级联；软删除、恢复和批量导入。</li>
+<li>并发写入、重复关联、循环依赖以及跨租户引用的处理。</li>
+</ul>
+<h3 id="14">1.4 关系查询与派生计算</h3>
+<ul>
+<li>关联筛选、反向查询、关联数量与汇总字段。</li>
+<li>索引、批量加载与查询深度限制；避免逐条查询。</li>
+<li>同步计算和异步派生的边界，关系变化后如何更新结果。</li>
+</ul>
+<h3 id="15">1.5 从通用关系到专用业务结构</h3>
+<ul>
+<li>什么情况下保留通用关系，什么情况下为高频业务独立建模。</li>
+<li>用项目—任务—依赖关系检验设计，列出迁移成本和不适用场景。</li>
+</ul>
+<p><strong>拟配示例</strong>：关系元数据表、三种存储方案对比、删除行为矩阵。</p>
+<h2 id="2-abac">2. 权限体系之 ABAC｜把访问判断变成可解释的策略</h2>
+<p>拟定文件：<code>ea-permission-abac.md</code></p>
+<p><strong>核心问题</strong>：角色不够表达客户差异时，怎样组合人员、资源和环境属性，同时控制授权复杂度？</p>
+<h3 id="21">2.1 先区分几种访问问题</h3>
+<ul>
+<li>功能权限、对象权限、字段权限与记录权限分别回答什么。</li>
+<li>用“项目成员只能修改本项目未归档任务”说明单纯角色判断的局限。</li>
+</ul>
+<h3 id="22-rbac">2.2 从 RBAC 演进到属性策略</h3>
+<ul>
+<li>主体、资源、动作、环境四类输入；角色作为主体属性参与判断。</li>
+<li>策略结构：适用目标、条件、效果；默认拒绝和策略冲突如何处理。</li>
+<li>租户隔离作为系统强制边界，不能被普通业务策略放宽。</li>
+</ul>
+<h3 id="23">2.3 策略执行的边界</h3>
+<ul>
+<li>策略管理、属性获取、策略决策与执行点的职责。</li>
+<li>列表、单条读取、修改、导出与后台任务如何使用同一授权语义。</li>
+<li>字段读写控制、批量操作与避免先查询后过滤造成的数据泄露。</li>
+</ul>
+<h3 id="24">2.4 从规则判断到数据库查询</h3>
+<ul>
+<li>哪些条件可以编译为查询谓词，哪些需要预计算，哪些无法直接下推。</li>
+<li>单条决策与列表查询的一致性；分页、计数与聚合的权限语义。</li>
+<li>权限缓存、属性变化和失效机制；性能与撤权时效的取舍。</li>
+</ul>
+<h3 id="25">2.5 策略如何被维护和解释</h3>
+<ul>
+<li>策略版本、模拟评估、变更预览与授权原因。</li>
+<li>正反例、跨租户用例、权限变更回归及失败时的处理。</li>
+<li>为什么不把所有业务校验都塞进权限引擎。</li>
+</ul>
+<p><strong>拟配示例</strong>：一条完整策略、授权调用链、同一策略的单条与列表执行示意。</p>
+<h2 id="3-sharing-rules">3. 数据访问之 Sharing Rules｜把记录共享转化为可查询的数据</h2>
+<p>续写文件：<code>ea-data-access.md</code></p>
+<p><strong>核心问题</strong>：面对大量记录与复杂组织关系，如何预先组织共享结果，让“谁能看哪些记录”能够高效查询？</p>
+<h3 id="31">3.1 从即时判断到共享数据</h3>
+<ul>
+<li>承接 ABAC 的查询难点：每次访问遍历全部规则的成本。</li>
+<li>区分访问策略、共享授权来源和有效访问结果。</li>
+</ul>
+<h3 id="32-salesforce">3.2 Salesforce 记录访问的设计思路</h3>
+<ul>
+<li>对象及字段权限与记录共享的层次关系。</li>
+<li>组织默认访问、记录所有者、角色层级、共享规则与手动共享的作用。</li>
+<li>哪些机制扩大记录访问；不把共享误写成绕过对象权限的入口。</li>
+<li>以官方资料为依据，区分公开机制、概念示例与未公开内部实现。</li>
+</ul>
+<h3 id="33">3.3 设计自己的共享数据模型</h3>
+<ul>
+<li>用户、组、组成员、记录及共享条目的关系。</li>
+<li>示例：记录、被授权主体、访问级别、授权来源与来源标识。</li>
+<li>多个授权来源如何合并；撤销一个来源为什么不能直接删除所有访问。</li>
+</ul>
+<h3 id="34">3.4 共享数据如何参与查询</h3>
+<ul>
+<li>用户及所属组如何与共享条目关联。</li>
+<li>所有者访问与共享访问的组合、去重、分页和索引设计。</li>
+<li>按请求计算、物化共享和混合方案的成本比较。</li>
+</ul>
+<h3 id="35">3.5 变化与重算才是难点</h3>
+<ul>
+<li>所有者、组织结构、组成员、规则和记录属性发生变化后的处理。</li>
+<li>增量维护、批量重算、幂等、失败重试与重建。</li>
+<li>授权延迟与撤权延迟分别如何处理，避免陈旧共享结果继续放行。</li>
+</ul>
+<h3 id="36">3.6 何时采用共享表</h3>
+<ul>
+<li>记录规模、组规模、共享密度与变更频率带来的放大效应。</li>
+<li>与 ABAC 的组合边界，以及内部系统和通用 SaaS 的不同选择。</li>
+</ul>
+<p><strong>拟配示例</strong>：共享数据 ER 图、多来源撤权示例、规则重算时序图。产品版本和限额只在正文核验后引用。</p>
+<h2 id="4">4. 身份的抽象｜账号、人员与组织成员为什么要分开</h2>
+<p>拟定文件：<code>ea-identity.md</code></p>
+<p><strong>核心问题</strong>：一个人加入多家组织、使用不同登录方式或离职后，系统如何保持身份、业务归属和历史记录的一致性？</p>
+<h3 id="41-user">4.1 一个 user 表为什么逐渐不够用</h3>
+<ul>
+<li>登录账号、自然人资料、租户成员、部门职位和业务主体的差异。</li>
+<li>同一账号加入多个租户、外部协作者与服务账号的场景。</li>
+</ul>
+<h3 id="42">4.2 身份模型与稳定标识</h3>
+<ul>
+<li><code>account</code>、<code>external_identity</code>、<code>tenant_member</code> 和组织关系的职责。</li>
+<li>邮箱、手机号和外部身份标识为何不适合作为所有业务的主键。</li>
+<li>数据创建者、负责人和审批人分别引用哪一层身份。</li>
+</ul>
+<h3 id="43">4.3 认证结果如何进入租户上下文</h3>
+<ul>
+<li>本地登录与企业身份提供方的接入边界。</li>
+<li>登录成功、组织成员资格与业务授权之间的关系。</li>
+<li>切换组织、会话中的租户绑定，以及多端会话失效。</li>
+</ul>
+<h3 id="44">4.4 成员生命周期</h3>
+<ul>
+<li>邀请、加入、停用、退出和重新加入；账号停用与成员停用的差异。</li>
+<li>离职后的任务交接、审批代理、历史署名与审计保留。</li>
+<li>外部目录同步、重复身份合并和冲突处理。</li>
+</ul>
+<h3 id="45">4.5 为权限和流程提供稳定输入</h3>
+<ul>
+<li>组织关系与业务角色的边界，避免部门直接等同权限。</li>
+<li>身份变化事件如何驱动撤权、共享重算及流程处理。</li>
+<li>SaaS 与客户独立部署中，哪些身份能力需要可替换。</li>
+</ul>
+<p><strong>拟配示例</strong>：身份关系图、一人多组织示例、离职处理时序图。</p>
+<h2 id="5">5. 审批与流程｜从状态字段到可演进的业务执行</h2>
+<p>拟定文件：<code>ea-workflow.md</code></p>
+<p><strong>核心问题</strong>：客户需要不同审批规则时，如何让流程可配置，又能保证业务操作可靠执行？</p>
+<h3 id="51">5.1 什么情况下需要流程能力</h3>
+<ul>
+<li>状态机、审批流和通用工作流的能力范围。</li>
+<li>从任务完成审批和费用审批出发，界定第一阶段的支持范围。</li>
+</ul>
+<h3 id="52">5.2 定义与实例分离</h3>
+<ul>
+<li>流程定义、版本、节点、流转条件、实例、任务及事件记录。</li>
+<li>条件引用自定义字段时，如何处理字段类型和元数据变化。</li>
+<li>已运行实例绑定哪个版本，定义变更是否影响在途流程。</li>
+</ul>
+<h3 id="53">5.3 审批语义与人员解析</h3>
+<ul>
+<li>顺序、会签、或签、退回、撤回、转交与代理的语义。</li>
+<li>根据身份和组织关系确定审批人；无人可审批和审批人离职怎么办。</li>
+<li>审批任务分配与业务记录访问权限之间的关系。</li>
+</ul>
+<h3 id="54">5.4 并发与可靠执行</h3>
+<ul>
+<li>重复提交、并发审批、超时与定时任务。</li>
+<li>状态转移、业务更新和事件发送的一致性；幂等、事务消息与补偿。</li>
+<li>外部回调与失败重试，哪些动作不能承诺只执行一次。</li>
+</ul>
+<h3 id="55">5.5 可运维的流程系统</h3>
+<ul>
+<li>管理员干预、卡住实例排查、历史回放与操作审计。</li>
+<li>自研轻量状态机和引入流程引擎的选择依据。</li>
+</ul>
+<p><strong>拟配示例</strong>：审批状态图、定义与实例模型、重复回调处理示例。</p>
+<h2 id="6">6. 安全与审计｜从阻止越权到回答发生了什么</h2>
+<p>拟定文件：<code>ea-security-audit.md</code></p>
+<p><strong>核心问题</strong>：权限判断以外，企业应用如何守住租户与数据边界，并提供可信的操作追溯？</p>
+<h3 id="61">6.1 从业务资产和入口确定边界</h3>
+<ul>
+<li>业务记录、附件、凭证和导出文件；网页、开放 API、后台任务与运维入口。</li>
+<li>区分认证、授权、防护与审计，承接前面的身份和权限文章。</li>
+</ul>
+<h3 id="62">6.2 把隔离落实到每条数据通路</h3>
+<ul>
+<li>数据库、缓存、搜索、对象存储与异步消息中的租户上下文。</li>
+<li>对象 ID 越权、批量接口、下载链接和导出任务的检查位置。</li>
+<li>运维管理员、集成账号及代用户操作的权限与追溯。</li>
+</ul>
+<h3 id="63">6.3 审计记录该包含什么</h3>
+<ul>
+<li>主体、租户、动作、目标、结果、时间、来源和关联请求。</li>
+<li>业务变更历史、安全事件与诊断日志的区别。</li>
+<li>敏感字段脱敏、变更前后值与日志本身的访问控制。</li>
+</ul>
+<h3 id="64">6.4 审计记录的可靠性</h3>
+<ul>
+<li>业务成功但审计写入失败的处理策略。</li>
+<li>同步落库、事务事件和独立存储的取舍；重复事件与顺序问题。</li>
+<li>留存、归档、防篡改与删除需求之间的约束，不把普通日志等同可信凭证。</li>
+</ul>
+<h3 id="65">6.5 从审计记录到实际排查</h3>
+<ul>
+<li>串联一次权限变更、数据导出与后台下载。</li>
+<li>异常访问发现、租户查询及证据导出；不同部署形式下的责任边界。</li>
+</ul>
+<p><strong>拟配示例</strong>：租户数据通路图、审计事件结构、一次导出的审计链。</p>
+<h2 id="7">7. 表单与视图｜让元数据变成可用的业务界面</h2>
+<p>拟定文件：<code>ea-forms-views.md</code></p>
+<p><strong>核心问题</strong>：同一套自定义对象，如何支持不同角色、场景和客户的录入与查看需求？</p>
+<h3 id="71">7.1 数据模型不能直接等同界面</h3>
+<ul>
+<li>字段定义、表单布局和视图配置分别管理什么。</li>
+<li>一个任务对象对应创建表单、详情页、列表与看板的例子。</li>
+</ul>
+<h3 id="72">7.2 表单配置模型</h3>
+<ul>
+<li>分组、顺序、控件、默认值、联动、显示条件与校验规则。</li>
+<li>类型校验和业务约束由服务端兜底；隐藏字段不等于禁止访问。</li>
+<li>布局引用字段的稳定标识，以及字段删除后的配置检查。</li>
+</ul>
+<h3 id="73">7.3 视图与统一查询表达</h3>
+<ul>
+<li>过滤条件树、排序、列配置、分组和聚合。</li>
+<li>个人视图、共享视图与系统视图；保存配置不代表保存数据权限。</li>
+<li>查询表达如何结合字段元数据和授权条件，限制高成本查询。</li>
+</ul>
+<h3 id="74">7.4 元数据变化后的兼容</h3>
+<ul>
+<li>字段改名、改类型、选项失效及配置版本。</li>
+<li>草稿、发布、预览与回滚；旧客户端和缓存如何处理。</li>
+<li>公式与表达式的执行限制，避免任意代码执行。</li>
+</ul>
+<h3 id="75">7.5 从通用界面到业务专用界面</h3>
+<ul>
+<li>通用渲染器、扩展组件和专用页面的职责。</li>
+<li>客户定制的复用边界，以及配置复杂度的治理。</li>
+</ul>
+<p><strong>拟配示例</strong>：对象—表单—视图关系图、一份表单配置与过滤条件树。</p>
+<h2 id="8">8. 本地化之语言｜翻译文本以外的系统设计</h2>
+<p>拟定文件：<code>ea-i18n-language.md</code></p>
+<p><strong>核心问题</strong>：系统界面、客户自定义内容和用户生成内容如何分别支持多语言？</p>
+<h3 id="81">8.1 先确定哪些内容需要本地化</h3>
+<ul>
+<li>系统文案、对象与字段标签、枚举选项、业务内容的差异。</li>
+<li>用同一个项目在不同语言用户界面中的表现确定范围。</li>
+</ul>
+<h3 id="82">8.2 稳定标识与翻译资源</h3>
+<ul>
+<li>文案键、字段 ID、枚举编码与展示标签分离。</li>
+<li>默认语言、租户语言、用户语言和资源回退链。</li>
+<li>重命名、缺失翻译与客户自定义翻译的生命周期。</li>
+</ul>
+<h3 id="83">8.3 句子与格式的本地化</h3>
+<ul>
+<li>占位符、复数、语序、数字和货币格式，避免拼接句子。</li>
+<li>日期的显示格式与时区转换分别由哪一层负责。</li>
+<li>排序、搜索和分词的语言差异，不假设更换标签即可解决。</li>
+</ul>
+<h3 id="84">8.4 语言上下文如何跨服务传递</h3>
+<ul>
+<li>页面、API 错误、邮件、通知、报表和导出。</li>
+<li>后台任务在没有当前会话时使用谁的语言。</li>
+<li>机器可读错误码与面向用户文案的分离。</li>
+</ul>
+<h3 id="85">8.5 翻译交付与质量保障</h3>
+<ul>
+<li>资源提取、版本管理、缺失检测、伪本地化与布局检查。</li>
+<li>独立部署客户的资源覆盖和升级兼容。</li>
+</ul>
+<p><strong>拟配示例</strong>：多语言元数据结构、语言回退链、后台通知的语言选择表。</p>
+<h2 id="9">9. 本地化之时区｜时间存对了，业务仍然可能算错</h2>
+<p>拟定文件：<code>ea-i18n-timezone.md</code></p>
+<p><strong>核心问题</strong>：跨地区协作时，怎样区分事件时刻、当地日期和重复日程，保证存储、展示和计算语义一致？</p>
+<h3 id="91">9.1 先定义时间的业务含义</h3>
+<ul>
+<li>发生时刻、纯日期、当地日期时间、持续时长与周期计划。</li>
+<li>创建时间、生日、任务截止日和每周例会为什么不能使用同一种模型。</li>
+</ul>
+<h3 id="92">9.2 存储约定与时区信息</h3>
+<ul>
+<li>事件时刻的统一存储与显示转换；纯日期不应被强行转换成时刻。</li>
+<li>时区标识与固定偏移的区别，何时需要保存原始时区。</li>
+<li>数据库、应用、API 和客户端之间的类型约定。</li>
+</ul>
+<h3 id="93">9.3 夏令时与重复日程</h3>
+<ul>
+<li>不存在和重复出现的当地时间，如何明确处理策略。</li>
+<li>“每天九点”与“每隔二十四小时”的不同。</li>
+<li>时区规则更新后，历史记录与未来计划分别怎么处理。</li>
+</ul>
+<h3 id="94">9.4 查询和统计中的业务时区</h3>
+<ul>
+<li>某地“今天”的起止边界及半开区间查询。</li>
+<li>按天统计、月度报表、截止时间与跨地区 SLA。</li>
+<li>用户时区、组织时区和报表时区的选择与显式展示。</li>
+</ul>
+<h3 id="95">9.5 后台任务与测试边界</h3>
+<ul>
+<li>调度、重试、跨日执行与重复触发。</li>
+<li>固定时钟测试，覆盖跨年、夏令时、非整小时偏移及纯日期场景。</li>
+</ul>
+<p><strong>拟配示例</strong>：时间类型选择表、同一时刻的多地显示、当地日期转换为查询区间的示例。</p>
+<h2 id="10">10. 服务的监控｜从服务存活到业务是否正常</h2>
+<p>拟定文件：<code>ea-observability.md</code></p>
+<p><strong>核心问题</strong>：多租户、可配置的系统出现慢查询、共享延迟或流程卡住时，怎样发现并定位真正的业务影响？</p>
+<h3 id="101">10.1 从业务路径定义观测目标</h3>
+<ul>
+<li>登录、任务查询、审批和导出的成功率、延迟与完成时效。</li>
+<li>区分系统资源健康、接口健康和业务结果；按部署形态划分责任。</li>
+</ul>
+<h3 id="102">10.2 指标、日志与调用链如何配合</h3>
+<ul>
+<li>服务指标和数据库指标负责发现异常；结构化日志与调用链负责定位。</li>
+<li>请求、任务、流程实例的关联标识，以及租户上下文的传递。</li>
+<li>业务审计与诊断数据的区别，引用安全与审计篇。</li>
+</ul>
+<h3 id="103">10.3 多租户系统的特殊观测需求</h3>
+<ul>
+<li>总体正常但个别租户异常；配置差异、热点租户和资源争用。</li>
+<li>避免把租户、用户和记录 ID 无限制地加入指标标签。</li>
+<li>聚合指标、采样链路和受控的租户诊断如何组合。</li>
+</ul>
+<h3 id="104">10.4 观测异步链路和派生数据</h3>
+<ul>
+<li>队列积压、重试、死信、共享重算延迟和审批任务卡住。</li>
+<li>从接口响应成功到业务最终完成的端到端观测。</li>
+<li>观测版本发布、元数据修改与异常之间的关系。</li>
+</ul>
+<h3 id="105">10.5 告警与处置闭环</h3>
+<ul>
+<li>用服务目标和用户影响设置告警，区分立即处理与趋势观察。</li>
+<li>告警聚合、排查入口、运行手册、恢复验证与复盘。</li>
+<li>从最小可用监控逐步演进，评估采集成本与敏感信息风险。</li>
+</ul>
+<p><strong>拟配示例</strong>：任务提交到审批完成的观测链、业务指标表、一次共享延迟的排查路径。</p>
+<h2 id="_3">已确认的写作范围与顺序</h2>
+<ol>
+<li><strong>篇目与范围</strong>：是否保持上述 10 篇，是否有需要拆分、合并或删去的章节。</li>
+<li><strong>内容重心</strong>：当前以业务抽象、数据结构和工程取舍为主；外部产品作为核验后的案例，不替代设计推导。</li>
+<li><strong>案例选择</strong>：当前统一使用项目管理 SaaS；真实项目经历只在你提供或确认后纳入，不虚构实施结果或性能数据。</li>
+<li><strong>展开深度</strong>：正文计划包含概念图、必要的表结构或伪代码，以及失败场景；不默认实现完整框架。</li>
+<li><strong>建议续写顺序</strong>：业务关系 → ABAC → Sharing Rules → 身份 → 审批与流程 → 安全与审计 → 表单与视图 → 语言 → 时区 → 服务监控。身份概念在权限篇先作简要定义，随后专篇展开。</li>
+</ol>
+<p>首版正文已完成，并补充技术配图、参考来源和文章间链接。后续可按逐篇审阅意见继续修订。</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy", "navigation.tabs", "navigation.sections", "navigation.tracking", "navigation.path", "navigation.prune", "toc.follow", "navigation.top"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

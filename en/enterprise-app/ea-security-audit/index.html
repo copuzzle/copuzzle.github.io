@@ -1,0 +1,1071 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://copuzzle.github.io/en/enterprise-app/ea-security-audit/">
+      
+      
+        <link rel="prev" href="../ea-workflow/">
+      
+      
+        <link rel="next" href="../ea-forms-views/">
+      
+      
+      <link rel="icon" href="../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.45">
+    
+    
+      
+        <title>Security and Auditing | Preventing Unauthorized Access and Explaining What Happened - 随机求索</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/logo.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config",""),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  
+  
+    <link rel="alternate" hreflang="zh" data-site-language="zh" href="../../../enterprise-app/ea-security-audit/">
+  
+    <link rel="alternate" hreflang="en" data-site-language="en" href="./">
+  
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <script src="../../../assets/javascripts/language.js"></script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#security-and-auditing-preventing-unauthorized-access-and-explaining-what-happened" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="随机求索" class="md-header__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            随机求索
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Security and Auditing | Preventing Unauthorized Access and Explaining What Happened
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../enterprise-app/ea-security-audit/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CS%20%26%20Software/systemd/" class="md-tabs__link">
+          
+  
+  CS & Software
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ea-index/" class="md-tabs__link">
+          
+  
+  Enterprise Application Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="随机求索" class="md-nav__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    随机求索
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    
+  
+  
+    <a href="../../CS%20%26%20Software/systemd/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    CS & Software
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Enterprise Application Engineering
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Enterprise Application Engineering
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Enterprise Application Engineering
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-design-eav/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The EAV Data Model | Flexible, Fast Storage for Business Attributes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-wide-table/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Wide Table Data Model | Can Wide Tables Be Flexible and Fast?
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-relations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Business Relationships | Designing Relationships Between Custom Objects
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-permission-abac/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ABAC Permissions | Making Access Decisions Explainable
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-data-access/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Data Access with Sharing Rules | Making Record Sharing Queryable
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-identity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Identity Modeling | Separating Accounts, People, and Organization Memberships
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-workflow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Approvals and Workflows | From Status Fields to Evolvable Business Execution
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Security and Auditing | Preventing Unauthorized Access and Explaining What Happened
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Security and Auditing | Preventing Unauthorized Access and Explaining What Happened
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-viewing-the-issue-from-assets-and-entry-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Viewing the Issue from Assets and Entry Points
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-each-data-path-requires-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Each data path requires isolation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-minimum-structure-of-audit-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Minimum Structure of Audit Records
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-to-do-if-business-operations-succeed-but-audit-writes-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. What to Do If Business Operations Succeed But Audit Writes Fail
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ensuring-a-single-export-forms-a-complete-chain-of-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Ensuring a Single Export Forms a Complete Chain of Evidence
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-deployment-patterns-alter-responsibility-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Deployment patterns alter responsibility boundaries
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-forms-views/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forms and Views | Turning Metadata into Usable Business Interfaces
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-language/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Language Localization | System Design Beyond Text Translation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-timezone/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Time Zone Localization | Correct Timestamps Do Not Guarantee Correct Business Logic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-observability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Service Monitoring | From Service Availability to Business Health
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-viewing-the-issue-from-assets-and-entry-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Viewing the Issue from Assets and Entry Points
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-each-data-path-requires-isolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Each data path requires isolation
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-minimum-structure-of-audit-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Minimum Structure of Audit Records
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-to-do-if-business-operations-succeed-but-audit-writes-fail" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. What to Do If Business Operations Succeed But Audit Writes Fail
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ensuring-a-single-export-forms-a-complete-chain-of-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Ensuring a Single Export Forms a Complete Chain of Evidence
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-deployment-patterns-alter-responsibility-boundaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Deployment patterns alter responsibility boundaries
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="security-and-auditing-preventing-unauthorized-access-and-explaining-what-happened">Security and Auditing | Preventing Unauthorized Access and Explaining What Happened</h1>
+<p>After implementing proper login and permissions, data breaches can still occur in enterprise applications. Interfaces are filtered by tenant, but the export task is missed; database queries are correct, yet the cache key is shared by two tenants; attachment download links remain valid for an extended period, allowing access even after a member leaves the organization.</p>
+<p>These issues indicate that security boundaries must extend along the data flow. Auditing, in turn, needs to answer: who did what at these boundaries, why did the system allow it, and what was the final outcome.</p>
+<h2 id="1-viewing-the-issue-from-assets-and-entry-points">1. Viewing the Issue from Assets and Entry Points</h2>
+<p>Projects and tasks are just a portion of this; attachments, exported files, integration keys, and audit logs themselves also need to be protected. Entry points are not limited to web pages—they also include open APIs, background tasks, external callbacks, and operations and maintenance tools.</p>
+<p>Authentication confirms the subject, authorization determines the scope of operations, isolation and protection enforce boundaries down to infrastructure, and auditing preserves traceable facts. The preceding <a href="../ea-identity/">Identity</a>, <a href="../ea-permission-abac/">ABAC</a>, and <a href="../ea-data-access/">Sharing</a> address some issues; here we focus on boundaries that are prone to being lost across components.</p>
+<p>OWASP's <a href="https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html">Multi-Tenant Security Guide</a> includes databases, caches, storage, and tasks within the scope of isolation, and emphasizes that tenant context should be validated on the server side. Below, these principles are translated into a design for an export scenario.</p>
+<p><a href="../../../enterprise-app/media/ea-security.svg"><img alt="Verified tenant context spans business services, databases, caches, search, files, and queues; critical behaviors are routed to a separate, controlled audit store." src="../../../enterprise-app/media/ea-security.svg" /></a></p>
+<h2 id="2-each-data-path-requires-isolation">2. Each data path requires isolation</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Easily Overlooked Boundaries</th>
+<th>Example Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Database</td>
+<td>Batch APIs or background tasks missing filtering</td>
+<td>Unified access entry point with tenant condition; add database isolation per architecture</td>
+</tr>
+<tr>
+<td>Cache</td>
+<td>Mixing results for the same record ID or different permissions</td>
+<td>Keys include the tenant, entity, and required version that determine the result</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Global search first, then source-side filtering</td>
+<td>Isolate search scope; validate current access before returning results</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>Long-term access possible after path or link leakage</td>
+<td>Authorize downloads; control signature link expiration and delivery method</td>
+</tr>
+<tr>
+<td>Message Queue</td>
+<td>Consumers blindly trusting the tenant ID in messages</td>
+<td>Validate trusted production paths and consumption operation eligibility</td>
+</tr>
+</tbody>
+</table>
+<p>Random IDs can reduce the convenience of enumeration, but they are not permission checks. Placing files in a tenant directory does not automatically provide access control; what actually provides protection are storage policies, access credentials, and application authorization.</p>
+<p>For highly sensitive files, if immediate revocation of permissions is required, issuing a standalone download link may not meet the requirement. An alternative approach is to enable downloads via an application proxy, or to use an access gateway that supports real-time invalidation. Data that has already been downloaded to the user's device cannot be reclaimed through server-side permission revocation.</p>
+<p>Cross-tenant access by platform operations personnel should go through a dedicated entry point, using clearly defined scopes, temporary authorization, and operational reasons. Customer administrators do not inherently possess platform administrator capabilities. When acting on behalf of a user, both the actual operator and the entity being represented must be recorded simultaneously, to prevent audit trails from only showing the substituted user.</p>
+<h2 id="3-minimum-structure-of-audit-records">3. Minimum Structure of Audit Records</h2>
+<p>The following is a logical event for an export request, not a fixed format per a specific compliance standard:</p>
+<pre><code class="language-json">{
+  &quot;event_id&quot;: &quot;ev-42&quot;,
+  &quot;event_type&quot;: &quot;export.requested&quot;,
+  &quot;occurred_at&quot;: &quot;2026-12-07T04:00:00Z&quot;,
+  &quot;tenant_id&quot;: &quot;tenant-a&quot;,
+  &quot;actor&quot;: {&quot;account_id&quot;: &quot;a17&quot;, &quot;member_id&quot;: &quot;m23&quot;},
+  &quot;target&quot;: {&quot;type&quot;: &quot;export_job&quot;, &quot;id&quot;: &quot;job-8&quot;},
+  &quot;action&quot;: &quot;export&quot;,
+  &quot;result&quot;: &quot;accepted&quot;,
+  &quot;authorization&quot;: {&quot;policy_version&quot;: 12, &quot;reason_code&quot;: &quot;project-member&quot;},
+  &quot;request_id&quot;: &quot;req-9&quot;
+}
+</code></pre>
+<p>Source address, authentication method, proxy relationship, and change summary can also be recorded as needed. <code>occurred_at</code> denotes the event occurrence time; <code>received_at</code> is recorded only during centralized receipt. Do not rely on timestamps from different machines to construct absolute order. Intra-business order can use entity version or sequence number.</p>
+<p>Business change history focuses on how fields evolve, security events focus on login or access risks, and diagnostic logs focus on execution details. They can be correlated, but their purposes and retention policies differ. Passwords, complete tokens, or unnecessary personal data should not be written directly into logs; user input should also undergo secure coding to prevent log injection. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP Logging Cheat Sheet</a></p>
+<h2 id="4-what-to-do-if-business-operations-succeed-but-audit-writes-fail">4. What to Do If Business Operations Succeed But Audit Writes Fail</h2>
+<p>Directly requesting the remote audit service may result in the business submission succeeding or the audit request timing out. For business changes that must be recorded, audit events or an outbox can be written within the same database transaction and then asynchronously sent to a separate store. If local audit records cannot be persisted either, the operation should be rolled back or prevented from continuing in accordance with the policy for that operation.</p>
+<p>Rejected logins have no business transactions to rely on; a separate reliable security event pathway can be used, along with monitoring for collection failures. Reliability must be defined separately for different events. It is not feasible to require all logs to enter business transactions, nor can "best-effort delivery" satisfy strong audit requirements.</p>
+<p>Use a unique event ID for deduplication during delivery, and save the resubmission progress. Independent storage provides access isolation, archiving, and retention controls. The ordinary "append write" method is insufficient to prevent database administrators from making modifications; it requires a combination of least-privilege principles, independent management, immutable storage, or tamper-proof detection. A hash chain can help detect certain modifications, but if an attacker can rewrite the entire chain and the verification anchor, it still does not provide independent credibility.</p>
+<p>The retention period should be determined based on data category and contractual requirements. When deletion requirements exist, direct identity information in audits may be reduced, or identity mapping may be separated from events; whether retention is permitted and for how long requires business and compliance justification, and "audit" cannot be used as a rationale for indefinite data retention.</p>
+<h2 id="5-ensuring-a-single-export-forms-a-complete-chain-of-evidence">5. Ensuring a Single Export Forms a Complete Chain of Evidence</h2>
+<p>A single export can record: user request, backend initiation, permissions review, file generation, download authorization, and actual download result. Each event uses the same <code>job_id</code> for association, but maintains independent results, avoiding phrasing "request has been accepted" as "user has obtained data".</p>
+<p>If permissions are revoked during execution, the task may be canceled or rejected at the delivery stage. The result file should have an expiration period and a recycle task, with audit retention documenting the reason for cancellation. Download failures must also distinguish between authorization denial, file expiration, and network interruption.</p>
+<p>During troubleshooting, administrators can trace the chain to view the member status, policy version, data scope, and executing entity at that time. Users may query records within their own tenant; cross-tenant queries by platform auditors require separate authorization; querying and exporting audit data themselves are also sensitive actions.</p>
+<h2 id="6-deployment-patterns-alter-responsibility-boundaries">6. Deployment patterns alter responsibility boundaries</h2>
+<p>SaaS can centrally maintain audit storage and keys; independent deployment by customers may require integration with an existing logging platform. The event structure and delivery interface should remain stable, with target storage, credentials, and retention configuration treated as adaptation points, while also providing monitoring for delivery failures and backlogs.</p>
+<p>The goal of security and auditing is to ensure access control holds across all pathways, and to leave sufficient explanatory facts for critical actions. What truly needs to be verified is: a single denied privilege escalation request does not result in data being obtained; a single successful sensitive operation allows the responsible entity to be traced; and if the collection pipeline fails, someone is aware of it.</p>
+<hr />
+<p><a href="../ea-index/">Series Overview</a> · Previous: <a href="../ea-workflow/">Approval and Processes</a> · Next: <a href="../ea-forms-views/">Forms and Views</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["content.code.copy", "navigation.tabs", "navigation.sections", "navigation.tracking", "navigation.path", "navigation.prune", "toc.follow", "navigation.top"], "search": "../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

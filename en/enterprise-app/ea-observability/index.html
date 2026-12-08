@@ -1,0 +1,1081 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://copuzzle.github.io/en/enterprise-app/ea-observability/">
+      
+      
+        <link rel="prev" href="../ea-i18n-timezone/">
+      
+      
+      
+      <link rel="icon" href="../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.45">
+    
+    
+      
+        <title>Service Monitoring | From Service Availability to Business Health - 随机求索</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/logo.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config",""),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  
+  
+    <link rel="alternate" hreflang="zh" data-site-language="zh" href="../../../enterprise-app/ea-observability/">
+  
+    <link rel="alternate" hreflang="en" data-site-language="en" href="./">
+  
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <script src="../../../assets/javascripts/language.js"></script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#service-monitoring-from-service-availability-to-business-health" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="随机求索" class="md-header__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            随机求索
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Service Monitoring | From Service Availability to Business Health
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../enterprise-app/ea-observability/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CS%20%26%20Software/systemd/" class="md-tabs__link">
+          
+  
+  CS & Software
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ea-index/" class="md-tabs__link">
+          
+  
+  Enterprise Application Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="随机求索" class="md-nav__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    随机求索
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    
+  
+  
+    <a href="../../CS%20%26%20Software/systemd/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    CS & Software
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Enterprise Application Engineering
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Enterprise Application Engineering
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Enterprise Application Engineering
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-design-eav/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The EAV Data Model | Flexible, Fast Storage for Business Attributes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-wide-table/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Wide Table Data Model | Can Wide Tables Be Flexible and Fast?
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-relations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Business Relationships | Designing Relationships Between Custom Objects
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-permission-abac/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ABAC Permissions | Making Access Decisions Explainable
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-data-access/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Data Access with Sharing Rules | Making Record Sharing Queryable
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-identity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Identity Modeling | Separating Accounts, People, and Organization Memberships
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-workflow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Approvals and Workflows | From Status Fields to Evolvable Business Execution
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-security-audit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Security and Auditing | Preventing Unauthorized Access and Explaining What Happened
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-forms-views/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forms and Views | Turning Metadata into Usable Business Interfaces
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-language/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Language Localization | System Design Beyond Text Translation
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-timezone/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Time Zone Localization | Correct Timestamps Do Not Guarantee Correct Business Logic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Service Monitoring | From Service Availability to Business Health
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Service Monitoring | From Service Availability to Business Health
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-determining-observation-targets-from-business-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Determining Observation Targets from Business Paths
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-metrics-logs-and-call-chains-each-serve-their-own-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Metrics, Logs, and Call Chains Each Serve Their Own Purpose
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-multi-tenant-observability-and-metric-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Multi-Tenant Observability and Metric Baseline
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-for-asynchronous-links-observe-the-final-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. For asynchronous links, observe the final result
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-alerts-should-point-to-user-impact-and-executable-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Alerts Should Point to User Impact and Executable Actions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-how-to-troubleshoot-a-single-shared-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. How to Troubleshoot a Single Shared Latency
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-starting-from-the-minimum-viable-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Starting from the Minimum Viable Observability
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-determining-observation-targets-from-business-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Determining Observation Targets from Business Paths
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-metrics-logs-and-call-chains-each-serve-their-own-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Metrics, Logs, and Call Chains Each Serve Their Own Purpose
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-multi-tenant-observability-and-metric-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Multi-Tenant Observability and Metric Baseline
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-for-asynchronous-links-observe-the-final-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. For asynchronous links, observe the final result
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-alerts-should-point-to-user-impact-and-executable-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Alerts Should Point to User Impact and Executable Actions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-how-to-troubleshoot-a-single-shared-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. How to Troubleshoot a Single Shared Latency
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-starting-from-the-minimum-viable-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Starting from the Minimum Viable Observability
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="service-monitoring-from-service-availability-to-business-health">Service Monitoring | From Service Availability to Business Health</h1>
+<p>Even if all APIs return success, customers may still claim that the system is unusable. An export task queues for half an hour, shared rules never take effect, and approvals stall at a node with no one handling them—these issues will not all manifest as HTTP 500.</p>
+<p>Monitoring enterprise applications requires observing results along business paths. Especially in multi-tenant, configurable systems, a normal global average does not imply that every customer is operating normally.</p>
+<h2 id="1-determining-observation-targets-from-business-paths">1. Determining Observation Targets from Business Paths</h2>
+<p>First, select a small number of critical paths, such as login, task query, approval submission, and export delivery. For each path, simultaneously define what constitutes success, who is affected, and how long a wait period constitutes an exception.</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>API-side Signal</th>
+<th>Business-side Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task Query</td>
+<td>Error rate, latency, timeout</td>
+<td>Whether the availability query returns promptly</td>
+</tr>
+<tr>
+<td>Approval Submission</td>
+<td>Acceptance rate, transaction failure</td>
+<td>Whether it enters the expected node, and how long it waits</td>
+</tr>
+<tr>
+<td>Data Export</td>
+<td>Whether the request is accepted</td>
+<td>Whether the file can be delivered within the committed time</td>
+</tr>
+<tr>
+<td>Shared Rule Publication</td>
+<td>Publication request result</td>
+<td>Recalculation completion ratio, effectiveness delay</td>
+</tr>
+</tbody>
+</table>
+<p>An example target can be defined for the export: "Interactive export that complies with scale limits, with 99% reaching downloadable status within five minutes." This value merely illustrates how to define a target; it is not a measured recommendation. The data volume, observation window, and failure definition should be specified, and cancellation, expiration, and permission revocation should be treated as separate outcomes.</p>
+<p>If only the time taken to complete tasks is tracked when observing unfinished tasks, this will obscure the backlog. It is also necessary to observe the age of the oldest pending tasks, the age of running tasks, and the number of tasks that have exceeded their deadline but remain incomplete.</p>
+<h2 id="2-metrics-logs-and-call-chains-each-serve-their-own-purpose">2. Metrics, Logs, and Call Chains Each Serve Their Own Purpose</h2>
+<p>Metrics are suitable for identifying trends and triggering alerts, logs are suitable for recording specific events, and call chains help understand cross-service paths. OpenTelemetry provides a systematic explanation of these signals and how they are related; it offers standardized capabilities for collection and transmission, but it does not decide for us what constitutes business success. <a href="https://opentelemetry.io/docs/concepts/observability-primer/">OpenTelemetry Observability Primer</a></p>
+<p><a href="../../../enterprise-app/media/ea-observability.svg"><img alt="After the request enters the API, tasks and events are written; results are generated via a queue and worker processes. Metrics detect anomalies; logs and call chains are correlated with tasks for troubleshooting." src="../../../enterprise-app/media/ea-observability.svg" /></a></p>
+<p>A single request may carry <code>request_id</code> and link context, and the backend task may then associate <code>job_id</code>, <code>instance_id</code>, or a shared rule version. During asynchronous consumption, context should be carried forward according to actual semantics or link associations should be established; the connection must not be completely lost simply because queues are crossed.</p>
+<p>The tenant ID can be used as a controlled log and trace attribute, but it is not an authorization credential. Telemetry data may also contain customer names or business content, and masking, permissions, and retention controls should be implemented. The integrity requirements for business auditing also differ from diagnostic sampling; see <a href="../ea-security-audit/">Security and Auditing</a> for details.</p>
+<h2 id="3-multi-tenant-observability-and-metric-baseline">3. Multi-Tenant Observability and Metric Baseline</h2>
+<p>Intuitively, adding tenant, user, project, and task IDs to each metric would allow viewing across any dimension. However, combinations of these dimensions would generate a large number of time series, and the collection and query costs could become unmanageable. Prometheus explicitly warns against directly using unbounded high cardinality values such as user IDs as labels. <a href="https://prometheus.io/docs/practices/naming/">Metric and Label Naming</a></p>
+<p>A more appropriate approach is hierarchical observation: service-level metrics use operations, results, deployments, and limited plan tiers; tenant-level experience is provided through controlled event aggregation or dedicated analytics storage; specific records are routed to permission-controlled logs and trace links. For tenant metrics that are truly necessary, a limited list or explicit budget may be adopted, rather than defaulting to expanding all tenants.</p>
+<p>For example, if only the overall P95 is considered, a small tenant may still be overwhelmed even if all of its instances experience timeouts. The error rate distribution within the tenant window, the number of affected tenants, and diagnostic entry points for identified anomalous tenants can be added. Concurrently, throttling and resource quotas should be monitored to distinguish between shared resource contention and business configuration issues.</p>
+<h2 id="4-for-asynchronous-links-observe-the-final-result">4. For asynchronous links, observe the final result</h2>
+<p>The queue length alone is insufficient. High throughput over a short period may result in a very long queue that empties quickly; a small number of difficult-to-process tasks may also cause long-term blocking. The consumption rate, oldest message age, retry count, dead-letter messages, and final completion rate should all be monitored simultaneously.</p>
+<p>Shared recalculation can record the target version, processed scope, failed batches, and the discrepancy from the currently effective version. Approval can record both the time pending manual processing and the time when system execution encountered exceptions, thereby preventing users who have not yet approved from being erroneously reported as service failures.</p>
+<p>Metric names can use the following example; specific buckets and tags should be designed according to the actual distribution:</p>
+<pre><code class="language-text">export_jobs_total{result=&quot;completed|failed|cancelled&quot;}
+export_job_duration_seconds
+export_oldest_pending_age_seconds
+sharing_rebuild_pending_records
+sharing_rebuild_oldest_age_seconds
+workflow_transition_failures_total{reason=&quot;conflict|invalid_state|dependency&quot;}
+</code></pre>
+<p>The enum in the example represents finite label values, and it does not require literal insertion of strings with vertical bars. When using a histogram for duration, appropriate binning should be selected; cross-instance aggregation should also employ aggregable data, and one cannot simply average the P95 values across individual nodes.</p>
+<h2 id="5-alerts-should-point-to-user-impact-and-executable-actions">5. Alerts Should Point to User Impact and Executable Actions</h2>
+<p>The CPU increase is worth monitoring, but whether to immediately alert the on-call personnel depends on whether it affects service targets or is about to deplete resources. The alarm message should at least specify the scope of impact, duration, associated deployment, current backlog, and troubleshooting access point.</p>
+<p>Short-window detection catches spikes, while long-window detection prevents persistent minor failures from being overlooked. Tiered alerts can be configured based on the error budget consumption of service targets, but thresholds should be calibrated using historical traffic and failure drills. Low-traffic paths also require synthetic probing or absolute failure conditions; relying solely on percentages is insufficient.</p>
+<p>When multiple downstream exceptions are caused by the same root cause, duplicate notifications should be aggregated and suppressed. Each alert requiring manual response should have an owner and an operational procedure, with clear recovery validation: queue consumption resumption does not equate to backlog clearance, and a decrease in HTTP error rate does not equate to files having been delivered.</p>
+<h2 id="6-how-to-troubleshoot-a-single-shared-latency">6. How to Troubleshoot a Single Shared Latency</h2>
+<p>Assume that after a customer publishes a sharing rule, new members still cannot see tasks. First, verify whether the rule has been accepted and what the target version is; then check the recalculation progress, the oldest queue age, and failed batches. Trace along task associations to locate the execution chain, and confirm whether it is affected by field conversion errors or resource constraints from a hot tenant.</p>
+<p>Next, verify the effective version used by the query, the member group relationships, and the permissions cache. Recalculating successfully but the cache not being invalidated is a different fault from the recalculating not executing at all. After the fix, use a controlled account to validate both the allow and deny sides to confirm that authorization was not expanded in order to restore access.</p>
+<p>Release versions, metadata modifications, and tenant configuration changes should be recorded in retrievable change logs to aid in identifying relevance. Relevance does not equate to causation; conclusions still require validation through error messages, input samples, and replay.</p>
+<h2 id="7-starting-from-the-minimum-viable-observability">7. Starting from the Minimum Viable Observability</h2>
+<p>In the first phase, key request metrics, structured error logs, task status, and backlog monitoring can be completed first, followed by the addition of cross-service tracing and tenant diagnostics. The collection components, storage, and alerting pathways themselves also need to be monitored; otherwise, gaps in observability may be mistakenly perceived as system recovery.</p>
+<p>SaaS can centrally manage telemetry; standalone deployments should support customers specifying storage and collection scopes, clearly defining which diagnostic data is permitted for external transmission. Sampling rates, log volumes, and retention periods also require budgeting.</p>
+<p>Service monitoring should ultimately help the team quickly answer: which customers are affected, which business segment was not completed, why it occurred, and whether recovery has been achieved after remediation. Infrastructure metrics are important inputs, but business outcomes provide the complete context.</p>
+<hr />
+<p><a href="../ea-index/">Series Overview</a> · Previous: <a href="../ea-i18n-timezone/">Localization Time Zone</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["content.code.copy", "navigation.tabs", "navigation.sections", "navigation.tracking", "navigation.path", "navigation.prune", "toc.follow", "navigation.top"], "search": "../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

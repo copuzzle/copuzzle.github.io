@@ -1,0 +1,1080 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://copuzzle.github.io/en/enterprise-app/ea-i18n-language/">
+      
+      
+        <link rel="prev" href="../ea-forms-views/">
+      
+      
+        <link rel="next" href="../ea-i18n-timezone/">
+      
+      
+      <link rel="icon" href="../../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.45">
+    
+    
+      
+        <title>Language Localization | System Design Beyond Text Translation - 随机求索</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/logo.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config",""),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  
+  
+    <link rel="alternate" hreflang="zh" data-site-language="zh" href="../../../enterprise-app/ea-i18n-language/">
+  
+    <link rel="alternate" hreflang="en" data-site-language="en" href="./">
+  
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <script src="../../../assets/javascripts/language.js"></script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#language-localization-system-design-beyond-text-translation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="随机求索" class="md-header__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            随机求索
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Language Localization | System Design Beyond Text Translation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../enterprise-app/ea-i18n-language/" hreflang="zh" class="md-select__link">
+              简体中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CS%20%26%20Software/systemd/" class="md-tabs__link">
+          
+  
+  CS & Software
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ea-index/" class="md-tabs__link">
+          
+  
+  Enterprise Application Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="随机求索" class="md-nav__button md-logo" aria-label="随机求索" data-md-component="logo">
+      
+  <img src="../../../assets/logo.png" alt="logo">
+
+    </a>
+    随机求索
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    
+  
+  
+    <a href="../../CS%20%26%20Software/systemd/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    CS & Software
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Enterprise Application Engineering
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Enterprise Application Engineering
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-index/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Enterprise Application Engineering
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-design-eav/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The EAV Data Model | Flexible, Fast Storage for Business Attributes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-wide-table/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Wide Table Data Model | Can Wide Tables Be Flexible and Fast?
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-model-relations/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Business Relationships | Designing Relationships Between Custom Objects
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-permission-abac/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    ABAC Permissions | Making Access Decisions Explainable
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-data-access/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Data Access with Sharing Rules | Making Record Sharing Queryable
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-identity/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Identity Modeling | Separating Accounts, People, and Organization Memberships
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-workflow/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Approvals and Workflows | From Status Fields to Evolvable Business Execution
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-security-audit/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Security and Auditing | Preventing Unauthorized Access and Explaining What Happened
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-forms-views/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Forms and Views | Turning Metadata into Usable Business Interfaces
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Language Localization | System Design Beyond Text Translation
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Language Localization | System Design Beyond Text Translation
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-different-content-requires-different-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Different content requires different policies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-separate-stable-code-from-display-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Separate stable code from display text
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sentences-cannot-be-pieced-together-by-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Sentences cannot be pieced together by words
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-backend-tasks-do-not-match-the-current-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Backend Tasks Do Not Match the Current Page
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-translation-also-requires-a-delivery-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Translation also requires a delivery process
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-i18n-timezone/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Time Zone Localization | Correct Timestamps Do Not Guarantee Correct Business Logic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ea-observability/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Service Monitoring | From Service Availability to Business Health
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-different-content-requires-different-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Different content requires different policies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-separate-stable-code-from-display-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Separate stable code from display text
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-sentences-cannot-be-pieced-together-by-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Sentences cannot be pieced together by words
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-backend-tasks-do-not-match-the-current-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Backend Tasks Do Not Match the Current Page
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-translation-also-requires-a-delivery-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Translation also requires a delivery process
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="language-localization-system-design-beyond-text-translation">Language Localization | System Design Beyond Text Translation</h1>
+<p>When enterprise software integrates with a second language, it typically starts with buttons and menus. However, more issues soon arise: how should fields defined by the customer themselves be translated? Should notifications use the sender's or the recipient's language? Once users split the interface into English, should project names be automatically translated?</p>
+<p>These issues require first distinguishing the source and purpose of the content, and then determining the resource structure, language selection, and delivery process. The following still uses the multi-tenant project management SaaS as an example.</p>
+<h2 id="1-different-content-requires-different-policies">1. Different content requires different policies</h2>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Example</th>
+<th>Example Handling Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System Copy</td>
+<td>Save, task creation failed</td>
+<td>Product maintenance translation assets</td>
+</tr>
+<tr>
+<td>Tenant Metadata</td>
+<td>Custom object and field names</td>
+<td>Allow tenant to configure multilingual labels</td>
+</tr>
+<tr>
+<td>Enum Labels</td>
+<td>High priority, pending</td>
+<td>Stable encoding maps to different language texts</td>
+</tr>
+<tr>
+<td>User Content</td>
+<td>Task description, comments</td>
+<td>Preserve original text; translation as a separate capability</td>
+</tr>
+</tbody>
+</table>
+<p>Switch the interface language without overwriting the original text entered by the customer. To support content translation, you may additionally store the translated text, source, and generation time, and explicitly indicate whether it is human translation or machine translation. This document discusses only the localization of interfaces and metadata, and does not treat automatic translation of all business data as the default behavior.</p>
+<h2 id="2-separate-stable-code-from-display-text">2. Separate stable code from display text</h2>
+<p>Store <code>priority=high</code> in the database, do not store the display text "high". The former is used for rules, filtering, and APIs, while the latter is determined by the current language. Fields also use the stable <code>field_id</code>; display names are maintained separately:</p>
+<pre><code class="language-text">field_definition(tenant_id, field_id, value_type, default_label)
+field_translation(tenant_id, field_id, locale, label, description)
+</code></pre>
+<p>Renaming a tag does not change the field ID; deleting a translation also does not affect historical filter conditions. System copywriting can use resource files, and tenant-customized tags can be stored in the database and then read via the unified resource resolution API.</p>
+<p>Language selection and resource fallback are two distinct matters. First, determine the request language based on the entry point; then, when translations are unavailable in that language, search for available resources. The following product convention may be adopted: explicit user selection takes precedence, followed by tenant defaults, and finally product defaults; for tags such as <code>zh-Hant-TW</code>, then search for parent-level resources according to the designed matching rules—do not arbitrarily truncate them and assume the semantics are necessarily appropriate.</p>
+<p><a href="../../../enterprise-app/media/ea-language.svg"><img alt="First, determine the language context, then parse tenant coverage and system resources; in the absence of these, fall back per convention to maintain stable fields and enumeration codes." src="../../../enterprise-app/media/ea-language.svg" /></a></p>
+<p>For tenant overrides, it is recommended to first match tenant resources according to the target language, then look up system resources in the same language, and finally fall back to the fallback language. Otherwise, an override value for the tenant's default language may accidentally mask target-language translations already provided by the system.</p>
+<h2 id="3-sentences-cannot-be-pieced-together-by-words">3. Sentences cannot be pieced together by words</h2>
+<p>"You have" plus a number plus "items to do" may be valid in one language, but becomes invalid with a different word order. The complete sentence should be submitted to the translation resource, and named placeholders should be used.</p>
+<p>For example, ICU MessageFormat can express plural branches; below is a brief English example used to explain the structure:</p>
+<pre><code class="language-text">{count, plural,
+  one {You have # pending task.}
+  other {You have # pending tasks.}
+}
+</code></pre>
+<p>The actual branch should be determined by the rules of the target language; not all languages have only two forms, singular and plural. The ICU documentation also recommends providing translators with complete sentences and context, rather than large numbers of fragments that are difficult to combine.<a href="https://unicode-org.github.io/icu/userguide/format_parse/messages/">ICU Message Format Description</a></p>
+<p>Formatting also involves numbers, currencies, and dates. Language region affects display conventions, while currency codes and time zones remain independent business inputs. Switching languages should not convert the Chinese yuan to US dollars, nor should it automatically change task deadlines.</p>
+<p>Sorting project names and full-text search are separate capabilities. Sorting requires explicit collation rules, while search may require language-specific tokenization and indexes. Translating menus does not mean search supports that language. The first release can state its supported scope and validate it using real examples in the target language.</p>
+<h2 id="4-backend-tasks-do-not-match-the-current-page">4. Backend Tasks Do Not Match the Current Page</h2>
+<p>The API can accept language preferences, but the allowed values need to be validated; the language only affects rendering and cannot alter the authorization context. The error response should preferably include stable error codes and structured parameters, with the presentation layer generating the human-readable messages:</p>
+<pre><code class="language-json">{
+  &quot;code&quot;: &quot;TASK_DUE_DATE_INVALID&quot;,
+  &quot;params&quot;: {&quot;field_id&quot;: &quot;f-due&quot;},
+  &quot;request_id&quot;: &quot;req-21&quot;
+}
+</code></pre>
+<p>The external API may provide localized messages simultaneously, but the client should not determine the error type by matching message strings.</p>
+<p>Notifications, emails, reports, and exports require explicit policies:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Example Language Selection</th>
+<th>Is Snapshot Saving Required?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notification for a single recipient</td>
+<td>Recipient's preference at send time</td>
+<td>Save the final content for auditability</td>
+</tr>
+<tr>
+<td>Single shared report generation</td>
+<td>Explicit selection by requester</td>
+<td>Save language, time zone, and configuration version</td>
+</tr>
+<tr>
+<td>System report with no explicit recipient</td>
+<td>Tenant default language</td>
+<td>Record the actual language used</td>
+</tr>
+<tr>
+<td>Multi-person subscribed email</td>
+<td>Render separately per recipient</td>
+<td>Record delivery results for each recipient</td>
+</tr>
+</tbody>
+</table>
+<p>If the export requirement is reproducible, language and format configurations should be fixed at task creation; if notifications are to use the latest preferences, they should be parsed at send time. Both approaches are valid, and decisions must not rely on the default language of the execution machine.</p>
+<h2 id="5-translation-also-requires-a-delivery-process">5. Translation also requires a delivery process</h2>
+<p>Resources should be managed alongside feature versions. The new documentation includes use cases, placeholder types, and length limits; missing placeholders, inconsistent spellings, and duplicate resource keys can be automatically checked.</p>
+<p>Pseudo-localization can expand strings and replace characters to help reveal hard-coded text and truncation. Layout checks should also cover long button labels, narrow screens, line wrapping, and any writing directions required by the target language. The existence of resource files alone does not mean multilingual support is complete.</p>
+<p>Independent customer deployment may require overriding some terms. The override layer can be separated from the product resources; during upgrades, check for deprecated keys and newly added placeholders to avoid being unable to merge updates after directly modifying the product resources.</p>
+<p>The cache should also include the language and resource version. Caching tags solely by field ID will cause users in different languages to see overlapping results; writing all display text into business facts will turn translation modifications into data migrations.</p>
+<p>Language localization ultimately needs to ensure that stable business code does not change with the display language, that the same usage scenario has a clear language origin, and that there is still an interpretable fallback when resources are missing. The business semantics of time also need to be addressed separately in the <a href="../ea-i18n-timezone/">Time Zone Chapter</a>.</p>
+<hr />
+<p><a href="../ea-index/">Series Overview</a> · Previous: <a href="../ea-forms-views/">Forms and Views</a> · Next: <a href="../ea-i18n-timezone/">Localization Time Zones</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["content.code.copy", "navigation.tabs", "navigation.sections", "navigation.tracking", "navigation.path", "navigation.prune", "toc.follow", "navigation.top"], "search": "../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>
